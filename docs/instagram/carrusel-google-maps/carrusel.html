@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Carrusel Google Maps</title>
+<style>
+@font-face{font-family:"Archivo Black";src:url(../../../assets/fonts/ArchivoBlack-Regular.woff2) format("woff2")}
+@font-face{font-family:"Besley";src:url(../../../assets/fonts/Besley-Variable.woff2) format("woff2");font-weight:400 900}
+@font-face{font-family:"Besley";src:url(../../../assets/fonts/Besley-Italic-Variable.woff2) format("woff2");font-style:italic;font-weight:400 900}
+@font-face{font-family:"League Gothic";src:url(../../../assets/fonts/LeagueGothic-Regular.woff2) format("woff2")}
+@font-face{font-family:"Courier Prime";src:url(../../../assets/fonts/CourierPrime-Bold.woff2) format("woff2");font-weight:700}
+:root{--crema:#EBE7D0;--pizarra:#2c4763;--azul:#3e6083;--rojo:#bf2f5a;--mostaza:#fab419}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;display:flex;flex-direction:column;gap:40px;padding:40px;align-items:center}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--crema);color:var(--pizarra);font-family:"Besley",Georgia,serif;padding:96px 90px}
+.s--blue{background:var(--azul);color:var(--crema)}
+.s--yellow{background:var(--mostaza)}
+.frame{position:absolute;inset:36px;border:4px solid currentColor;pointer-events:none}
+.tw{font-family:"Courier Prime",monospace;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.chip{display:inline-block;font-size:30px;padding:12px 22px;background:var(--pizarra);color:var(--crema)}
+.s--blue .chip{background:var(--crema);color:var(--pizarra)}
+.foot{position:absolute;left:90px;right:90px;bottom:76px;display:flex;justify-content:space-between;align-items:center;font-size:28px}
+.star{position:absolute;width:150px}
+h1,h2{font-family:"Archivo Black",sans-serif;font-weight:400;line-height:.98;letter-spacing:-.01em}
+/* portada */
+.cover h1{font-size:160px;color:var(--mostaza);margin-top:50px;text-shadow:7px 7px 0 var(--rojo)}
+.stamp{display:inline-block;font-family:"Archivo Black";font-size:120px;background:var(--rojo);color:var(--crema);padding:6px 34px 14px;transform:rotate(-5deg);box-shadow:10px 10px 0 var(--pizarra);margin-top:26px}
+.cover .sub{font-size:50px;font-style:italic;margin-top:44px;line-height:1.2}
+/* pasos */
+.num{font-family:"League Gothic",sans-serif;font-size:330px;line-height:.8;color:var(--rojo)}
+.step h2{font-size:96px;margin-top:34px}
+.step p{font-size:50px;line-height:1.34;margin-top:46px;max-width:880px}
+.step p b,.s span[style]{-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.step p b{background:var(--mostaza);padding:0 8px;font-weight:700}
+.ojo{position:absolute;left:90px;right:90px;bottom:180px;border:4px solid var(--pizarra);background:#fff8e6;box-shadow:10px 10px 0 var(--pizarra);padding:34px 40px;font-size:40px;line-height:1.3}
+.ojo .tw{color:var(--rojo);font-size:32px;display:block;margin-bottom:10px}
+/* extra */
+.list{margin-top:44px;display:flex;flex-direction:column;gap:20px}
+.list div{font-family:"Archivo Black";font-size:60px;background:var(--crema);border:4px solid var(--pizarra);box-shadow:8px 8px 0 var(--pizarra);padding:16px 30px;width:max-content}
+/* final */
+.big{font-size:150px}
+.cta{display:inline-block;font-family:"Archivo Black";font-size:150px;background:var(--rojo);color:var(--crema);padding:4px 40px 18px;box-shadow:12px 12px 0 var(--pizarra);transform:rotate(-3deg)}
+.logo{position:absolute;left:50%;transform:translateX(-50%);bottom:170px;width:600px}
+</style>
+</head>
+<body>
+
+<!-- 1 portada -->
+<section class="s s--blue cover" id="s1">
+  <div class="frame"></div>
+  <span class="tw chip">Para peluquerías y centros de estética</span>
+  <h1>Cómo salir en Google Maps</h1>
+  <div class="stamp">GRATIS</div>
+  <p class="sub">5 pasos que puedes hacer tú<br>esta misma semana.</p>
+  <img class="star" src="../../../assets/img/logo/logo-star-red.webp" style="right:80px;top:470px;width:190px;transform:rotate(14deg)">
+  <div class="foot tw"><span>@agenciasingular.es</span><span>Desliza →</span></div>
+</section>
+
+<!-- 2 -->
+<section class="s step" id="s2">
+  <div class="frame"></div>
+  <div class="num">01</div>
+  <h2>Reclama tu ficha de Google</h2>
+  <p>Búscate en Google Maps. Si ves <b>«¿Es el propietario?»</b>, reclámala. Si no sales, créala en business.google.com.</p>
+  <div class="ojo"><span class="tw">Ojo</span>Es gratis. Si te llaman para cobrarte por «verificarla», cuelga.</div>
+  <div class="foot tw"><span>@agenciasingular.es</span><span>2/9</span></div>
+</section>
+
+<!-- 3 -->
+<section class="s step" id="s3">
+  <div class="frame"></div>
+  <div class="num">02</div>
+  <h2>Elige bien la categoría</h2>
+  <p>Peluquería, barbería, centro de estética, manicura… La <b>categoría principal</b> es la que más cuenta para salir cuando te buscan.</p>
+  <div class="ojo"><span class="tw">Ojo</span>Solo hay una principal. Pon lo que más haces, no todo lo que haces.</div>
+  <div class="foot tw"><span>@agenciasingular.es</span><span>3/9</span></div>
+</section>
+
+<!-- 4 -->
+<section class="s step" id="s4">
+  <div class="frame"></div>
+  <div class="num">03</div>
+  <h2>Sube fotos de verdad</h2>
+  <p>La <b>fachada</b>, para que te reconozcan desde la acera. El interior. Tus trabajos. Tu equipo.</p>
+  <div class="ojo"><span class="tw">Ojo</span>Nada de filtros ni fotos de banco. La clienta quiere ver dónde se va a sentar.</div>
+  <div class="foot tw"><span>@agenciasingular.es</span><span>4/9</span></div>
+</section>
+
+<!-- 5 -->
+<section class="s step" id="s5">
+  <div class="frame"></div>
+  <div class="num">04</div>
+  <h2>Horario al día, festivos incluidos</h2>
+  <p>Usa el <b>horario especial</b> antes de cada festivo, de Navidad y de agosto.</p>
+  <div class="ojo"><span class="tw">Ojo</span>Quien va y se encuentra la persiana bajada, lo cuenta en una reseña.</div>
+  <div class="foot tw"><span>@agenciasingular.es</span><span>5/9</span></div>
+</section>
+
+<!-- 6 -->
+<section class="s step" id="s6">
+  <div class="frame"></div>
+  <div class="num">05</div>
+  <h2>Pide reseñas y contéstalas</h2>
+  <p>Pídela al cobrar, con un <b>QR en el mostrador</b>. Contesta todas, también las malas: con calma y por su nombre.</p>
+  <div class="ojo"><span class="tw">Ojo</span>Nunca compres reseñas. Google las acaba borrando.</div>
+  <div class="foot tw"><span>@agenciasingular.es</span><span>6/9</span></div>
+</section>
+
+<!-- 7 extra -->
+<section class="s s--yellow step" id="s7">
+  <div class="frame"></div>
+  <span class="tw chip">Extra</span>
+  <h2 style="margin-top:44px">Los mismos datos en todas partes</h2>
+  <div class="list">
+    <div>Nombre</div>
+    <div>Dirección</div>
+    <div>Teléfono</div>
+  </div>
+  <p style="margin-top:44px;font-size:42px">Igual en Google, tu web, Instagram y Booksy o Treatwell. Si cada sitio dice una cosa, <b style="background:var(--crema)">Google duda. Y ChatGPT, también.</b></p>
+  <div class="foot tw"><span>@agenciasingular.es</span><span>7/9</span></div>
+</section>
+
+<!-- 8 honestidad -->
+<section class="s s--blue" id="s8">
+  <div class="frame"></div>
+  <h2 class="big" style="color:var(--mostaza);text-shadow:7px 7px 0 var(--rojo);margin-top:120px">No es magia.</h2>
+  <p style="font-size:58px;line-height:1.3;margin-top:70px">Nadie puede garantizarte el primer puesto en Google.</p>
+  <p style="font-size:58px;line-height:1.3;margin-top:40px;font-style:italic">Pero sin estos 5 pasos, <span style="background:var(--rojo);padding:0 10px">no entras ni en la lista.</span></p>
+  <img class="star" src="../../../assets/img/logo/logo-star-red.webp" style="right:90px;bottom:150px;width:170px;transform:rotate(-12deg)">
+  <div class="foot tw"><span>@agenciasingular.es</span><span>8/9</span></div>
+</section>
+
+<!-- 9 cta -->
+<section class="s" id="s9">
+  <div class="frame"></div>
+  <span class="tw chip">¿Miramos la tuya?</span>
+  <p style="font-size:54px;line-height:1.3;margin-top:60px">Escríbenos por mensaje la palabra</p>
+  <div class="cta" style="margin-top:34px">FICHA</div>
+  <p style="font-size:54px;line-height:1.3;margin-top:56px">y te decimos qué le falla a tu ficha. <b style="background:var(--mostaza);padding:0 8px">Gratis.</b></p>
+  <img class="logo" src="../../../assets/img/logo-agencia-singular.png">
+  <div class="foot tw"><span>Somos niñeras y somos fieras</span><span>9/9</span></div>
+</section>
+
+</body>
+</html>
