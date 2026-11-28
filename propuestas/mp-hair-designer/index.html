@@ -392,6 +392,7 @@ footer a{color:var(--blush)}
     bs.textContent=name?(sub||'')+' · pulsa «Reservar» junto a este servicio':'Elige el servicio y tu hora';
     bk.classList.add('on'); document.body.style.overflow='hidden'; }
   function closeBk(){bk.classList.remove('on');document.body.style.overflow=''}
+  if(canEmbed)addEventListener('load',()=>setTimeout(()=>{if(!bf.src)bf.src=W},2500));
   document.getElementById('bk-x').addEventListener('click',closeBk);
   bk.addEventListener('click',e=>{if(e.target===bk)closeBk()});
   addEventListener('keydown',e=>{if(e.key==='Escape')closeBk()});
