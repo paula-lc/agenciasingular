@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maria Pink · MP Hair Designer | Ultra blond, mechas y botox capilar en Barcelona</title>
+<meta name="description" content="Maria Pink, MP Hair Designer. Mechas, ultra blond, balayage y botox capilar en Calle Castillejos 268, Barcelona. 4,9 en Google. Reserva en Booksy.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#141214;     /* negro del logo */
+  --night2:#1f1820;
+  --pink:#d9799a;      /* rosa de marca */
+  --blush:#f2bfd0;     /* rosa claro */
+  --paper:#fff4f7;     /* fondo rosado */
+  --neon:#ff4fa8;      /* el neón del salón */
+  --hot:#ff2d95; --orange:#ff6f20; --gold:#ffd24a; /* aura: del pink al ultra blond */
+  --sans:'Inter Tight',system-ui,-apple-system,sans-serif;
+  --script:'Allura','Snell Roundhand',cursive;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --booksy:"https://booksy.com/es-es/33997_maria-pink-desing-hair_peluqueria_48863_barcelona";
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:#fff;font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--neon);color:var(--night)}
+.wrap{width:min(1240px,92vw);margin-inline:auto}
+.lbl{font:500 .72rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.script{font-family:var(--script);font-weight:400;letter-spacing:0;text-transform:none}
+.neon{color:#ffe3f1;text-shadow:0 0 4px #fff,0 0 12px var(--neon),0 0 28px var(--neon),0 0 56px var(--hot)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- barra de reserva (abajo, como un botón de story) ---------- */
+.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(20,18,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,79,168,.45);box-shadow:0 0 24px rgba(255,79,168,.25)}
+.dock a{padding:.7rem 1.05rem;border-radius:999px;font:500 .82rem/1 var(--sans);letter-spacing:.04em;white-space:nowrap;transition:background .3s,color .3s}
+.dock a:hover{background:rgba(255,255,255,.08)}
+.dock .go{background:#fff;color:var(--night);display:flex;gap:.5rem;align-items:center}
+.dock .go:hover{background:var(--blush)}
+.dock img{width:34px;height:34px;border-radius:50%}
+@media (max-width:640px){.dock .hide-m{display:none}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.15fr .85fr;align-items:end;gap:4vw;padding:clamp(8rem,15vh,10rem) 4vw 8rem;overflow:hidden;isolation:isolate}
+.aura{position:absolute;inset:-20%;z-index:-2;filter:blur(70px) saturate(1.25);opacity:1;
+  background:radial-gradient(40% 38% at 72% 34%,var(--gold) 0%,transparent 70%),radial-gradient(45% 45% at 58% 58%,var(--orange) 0%,transparent 70%),radial-gradient(55% 55% at 32% 70%,var(--hot) 0%,transparent 72%),radial-gradient(60% 60% at 10% 10%,#3a0f2a 0%,transparent 70%);
+  animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(-4%,3%,0) rotate(6deg) scale(1.06)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,18,20,.5) 0%,rgba(20,18,20,0) 35%,rgba(20,18,20,.7) 100%)}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 4vw}
+.top .brand{display:flex;align-items:center;gap:.8rem}
+.top .brand img{width:52px;height:52px;border-radius:12px;box-shadow:0 0 18px rgba(255,79,168,.35)}
+.top .brand span{font:700 .85rem/1.15 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.top .brand small{display:block;font-weight:400;letter-spacing:.24em;opacity:.7;font-size:.66rem}
+.top nav{display:flex;gap:1.6rem}
+.top nav a{font:500 .74rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.top nav a:hover{opacity:1;color:var(--blush)}
+@media (max-width:800px){.top nav{display:none}}
+
+.h-copy .kick{display:flex;gap:1rem;align-items:center;margin-bottom:1.6rem;color:var(--blush)}
+.h-copy .kick i{width:42px;height:1px;background:currentColor}
+.h-copy h1{margin:0;font:900 clamp(4.2rem,11vw,10.5rem)/.82 var(--sans);letter-spacing:-.055em;text-transform:uppercase}
+.h-copy h1 .l{display:block;overflow:hidden}
+.h-copy h1 .l span{display:block;transform:translateY(105%);animation:up 1.1s var(--ease) forwards}
+.h-copy h1 .l:nth-child(2) span{animation-delay:.12s}
+@keyframes up{to{transform:none}}
+.h-copy .sign{font-family:var(--script);font-size:clamp(3rem,7vw,6.4rem);line-height:.9;margin:-.15em 0 0 .08em;display:inline-block;opacity:0;animation:flick 1.6s .9s forwards}
+@keyframes flick{0%{opacity:0}8%{opacity:.9}10%{opacity:.15}16%{opacity:1}19%{opacity:.3}24%,100%{opacity:1}}
+.h-copy p{max-width:44ch;margin:1.8rem 0 0;color:rgba(255,255,255,.82);font-weight:300;font-size:1.12rem}
+.h-meta{display:flex;flex-wrap:wrap;gap:2.2rem;margin-top:2.4rem}
+.h-meta b{display:block;font:700 2rem/1 var(--sans);letter-spacing:-.03em}
+.h-meta span{font-size:.78rem;opacity:.7;letter-spacing:.04em}
+.h-cta{display:inline-flex;align-items:center;gap:.8rem;margin-top:2.4rem;padding:1.05rem 1.6rem;border-radius:999px;background:#fff;color:var(--night);font-weight:600;letter-spacing:.02em;transition:transform .4s var(--ease),box-shadow .4s}
+.h-cta:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(255,79,168,.45)}
+.h-cta svg{transition:transform .4s var(--ease)}.h-cta:hover svg{transform:translateX(4px)}
+
+.h-photo{position:relative;justify-self:end;width:min(100%,440px);aspect-ratio:9/14;opacity:0;animation:fadeIn 1.4s .3s var(--ease) forwards}
+@keyframes fadeIn{from{opacity:0;transform:translateY(30px) rotate(2deg)}to{opacity:1;transform:rotate(-2deg)}}
+.h-photo img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:28px}
+.h-photo::after{content:"";position:absolute;inset:-14px;z-index:1;border-radius:38px;border:2.5px solid #ffd6ea;box-shadow:0 0 10px var(--neon),0 0 30px var(--neon),inset 0 0 14px var(--neon);pointer-events:none}
+.h-photo .tag{position:absolute;z-index:2;left:-48px;bottom:44px;background:var(--paper);color:var(--night);padding:.75rem 1rem;border-radius:14px;font-size:.8rem;line-height:1.3;box-shadow:0 14px 40px rgba(0,0,0,.35);transform:rotate(-4deg)}
+.h-photo .tag b{display:block;font-size:.95rem}
+@media (max-width:900px){.hero{grid-template-columns:1fr;align-items:start;padding-top:6.5rem}.h-photo{justify-self:center;width:78%;margin-top:1rem}.h-photo .tag{left:auto;right:-30px}}
+
+/* ---------- MARQUEE ---------- */
+.marq{background:var(--paper);color:var(--night);overflow:hidden;border-block:1px solid var(--night)}
+.marq div{display:flex;gap:3rem;width:max-content;padding:1.15rem 0;animation:mq 32s linear infinite;font:900 clamp(1.4rem,3vw,2.4rem)/1 var(--sans);letter-spacing:-.03em;text-transform:uppercase}
+.marq em{font:400 1.25em/1 var(--script);color:var(--pink);text-transform:none;letter-spacing:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- GALERÍA HORIZONTAL (sticky) ---------- */
+.gal{position:relative;background:var(--paper);color:var(--night)}
+.gal .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.gal header{display:flex;justify-content:space-between;align-items:end;gap:2rem;padding:0 4vw 2.2rem}
+.gal h2{margin:0;font:900 clamp(2.6rem,6vw,5.6rem)/.9 var(--sans);letter-spacing:-.05em;text-transform:uppercase}
+.gal h2 .script{color:var(--pink);font-size:1.15em;margin-left:.1em}
+.gal header p{max-width:30ch;margin:0;font-size:.95rem;color:#5a4a52}
+.track{display:flex;gap:2.2vw;padding-left:4vw;will-change:transform}
+.card{flex:0 0 auto;width:clamp(230px,24vw,360px);margin:0}
+.card:nth-child(even){margin-top:6vh}
+.card .ph{overflow:hidden;border-radius:22px;aspect-ratio:3/4.4;background:var(--blush)}
+.card img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 1.2s var(--ease),filter .8s}
+.card:hover img{transform:scale(1.05)}
+.card figcaption{display:flex;justify-content:space-between;align-items:baseline;margin-top:.8rem;font-size:.85rem}
+.card figcaption b{font-weight:700;letter-spacing:-.01em;font-size:1rem}
+.card figcaption span{color:#8a6c79;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.card.end{display:flex;align-items:center;justify-content:center;width:clamp(230px,22vw,320px)}
+.card.end a{display:grid;place-items:center;text-align:center;aspect-ratio:1;width:100%;border-radius:50%;background:var(--night);color:#fff;font:400 2.6rem/1 var(--script);transition:transform .5s var(--ease)}
+.card.end a:hover{transform:rotate(-6deg) scale(1.03)}
+.card.end small{display:block;font:500 .68rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-top:.6rem;opacity:.8}
+.gal .bar{position:absolute;left:4vw;right:4vw;bottom:5vh;height:2px;background:rgba(20,18,20,.12)}
+.gal .bar i{display:block;height:100%;width:0;background:var(--pink)}
+@media (max-width:760px){
+  .gal{height:auto!important}.gal .pin{position:relative;height:auto;padding:5rem 0 4rem}
+  .track{overflow-x:auto;scroll-snap-type:x mandatory;padding-right:4vw;transform:none!important;-webkit-overflow-scrolling:touch}
+  .card{scroll-snap-align:start;width:72vw}.card:nth-child(even){margin-top:0}.gal .bar{display:none}.gal header{flex-direction:column;align-items:start}
+}
+
+/* ---------- ANTES / DESPUÉS ---------- */
+.ba{position:relative;padding:clamp(6rem,12vw,10rem) 0;overflow:hidden;isolation:isolate}
+.ba .aura{opacity:.45;inset:-10%}
+.ba .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:6vw;align-items:center}
+.ba h2{margin:0;font:900 clamp(2.4rem,5.4vw,4.8rem)/.92 var(--sans);letter-spacing:-.05em;text-transform:uppercase}
+.ba h2 .script{display:block;font-size:1.25em;margin-top:.05em}
+.ba p{color:rgba(255,255,255,.8);max-width:40ch;font-weight:300}
+.cmp{position:relative;aspect-ratio:4/5;border-radius:26px;overflow:hidden;--x:50%;box-shadow:0 30px 80px rgba(0,0,0,.45);touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.cmp .after{clip-path:inset(0 0 0 var(--x))}
+.cmp .line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px var(--neon),0 0 24px var(--neon)}
+.cmp .knob{position:absolute;top:50%;left:var(--x);width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;color:var(--night);display:grid;place-items:center;font-weight:700;box-shadow:0 0 0 6px rgba(255,79,168,.35)}
+.cmp .tg{position:absolute;top:16px;padding:.4rem .75rem;border-radius:999px;background:rgba(20,18,20,.7);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+.cmp .tg.a{left:16px}.cmp .tg.d{right:16px;background:var(--neon);color:var(--night);font-weight:600}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+@media (max-width:860px){.ba .wrap{grid-template-columns:1fr}}
+
+/* ---------- CARTA ---------- */
+.carta{background:var(--paper);color:var(--night);padding:clamp(6rem,11vw,9rem) 0}
+.carta .wrap{display:grid;grid-template-columns:.75fr 1.25fr;gap:5vw}
+.carta .wrap>*{min-width:0}
+.carta .side{position:sticky;top:3rem;align-self:start}
+.carta h2{margin:0;font:900 clamp(2.6rem,5.6vw,5rem)/.9 var(--sans);letter-spacing:-.05em;text-transform:uppercase}
+.carta h2 .script{color:var(--pink);font-size:1.2em}
+.carta .side p{color:#5a4a52;max-width:34ch}
+.sizes{margin-top:1.8rem}
+.sizes .lbl{color:#8a6c79;display:block;margin-bottom:.8rem}
+.sz{display:flex;gap:.4rem;flex-wrap:wrap}
+.sz button{min-width:52px;height:52px;padding:0 .8rem;border-radius:999px;border:1.5px solid var(--night);background:transparent;color:var(--night);font:700 .95rem/1 var(--sans);cursor:pointer;transition:background .3s,color .3s,box-shadow .3s}
+.sz button[aria-pressed=true]{background:var(--night);color:#fff;box-shadow:0 0 0 4px var(--blush)}
+.sz button:focus-visible{outline:3px solid var(--neon);outline-offset:2px}
+.sizes small{display:block;margin-top:.7rem;color:#8a6c79;font-size:.8rem}
+.carta .note{margin-top:1.6rem;padding:1rem 1.2rem;border-radius:16px;background:#fff;border:1px dashed var(--pink);font-size:.9rem}
+.carta .note b{color:#b3466f}
+.cats{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.6rem;margin-bottom:1.2rem;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;height:44px;padding:0 1.1rem;border-radius:999px;border:0;background:#fff;color:var(--night);font:500 .88rem/1 var(--sans);cursor:pointer;transition:background .3s,color .3s}
+.cats button[aria-selected=true]{background:var(--pink);color:#fff}
+.cats button:focus-visible{outline:3px solid var(--neon);outline-offset:2px}
+.menu{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--night);min-height:420px}
+.menu li{border-bottom:1px solid rgba(20,18,20,.18);animation:rowin .6s var(--ease) both}
+@keyframes rowin{from{opacity:0;transform:translateY(10px)}}
+.menu a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:baseline;padding:1.2rem .2rem;transition:background .35s,padding .45s var(--ease)}
+.menu a:hover{background:#fff;padding-left:1rem}
+.menu h3{margin:0;font:700 clamp(1.1rem,1.8vw,1.4rem)/1.2 var(--sans);letter-spacing:-.02em}
+.menu h3 em{font:400 1.3em/1 var(--script);color:var(--pink);margin-left:.15em}
+.menu small{display:block;color:#6d5a63;font-size:.86rem;margin-top:.25rem}
+.menu .p{font:700 1.2rem/1 var(--sans);letter-spacing:-.02em;white-space:nowrap;text-align:right}
+.menu .p span{display:block;font:500 .64rem/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#a47c8c}
+.menu .gift .p{color:#b3466f}
+@media (max-width:860px){.carta .wrap{grid-template-columns:1fr}.carta .side{position:static}}
+
+/* ---------- MARIA ---------- */
+.maria{position:relative;padding:clamp(6rem,12vw,10rem) 0;background:var(--night2);overflow:hidden}
+.maria .wrap{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.maria .pics{position:relative;height:clamp(420px,46vw,600px)}
+.maria .pics img{position:absolute;object-fit:cover;object-position:center;border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.maria .p1{width:78%;aspect-ratio:16/9.1;top:0;left:0}
+.maria .p2{width:40%;aspect-ratio:9/16;right:0;bottom:0;transform:rotate(3deg)}
+.maria .p3{width:30%;aspect-ratio:9/16;left:12%;bottom:-2%;transform:rotate(-4deg)}
+.maria blockquote{margin:0;font:300 clamp(1.6rem,3vw,2.5rem)/1.2 var(--sans);letter-spacing:-.02em}
+.maria blockquote .script{font-size:1.5em;color:var(--blush)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.6rem;border-top:1px solid rgba(255,255,255,.15);padding-top:1.6rem}
+.nums b{display:block;font:900 clamp(2rem,3.6vw,3rem)/1 var(--sans);letter-spacing:-.04em}
+.nums span{font-size:.78rem;opacity:.7}
+.revs{display:grid;gap:1rem;margin-top:2.2rem}
+.revs figure{margin:0;padding:1.1rem 1.3rem;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(242,191,208,.22)}
+.revs blockquote{margin:0;font-size:1rem;line-height:1.5}
+.revs figcaption{margin-top:.5rem;font-size:.78rem;color:var(--blush)}
+@media (max-width:860px){.maria .wrap{grid-template-columns:1fr}.maria .pics{height:118vw;margin-bottom:3.5rem}.maria .p1{width:92%}.maria .p2{width:46%}.maria .p3{width:38%;left:4%}}
+
+/* ---------- AGENDA ---------- */
+.agenda{position:relative;min-height:92svh;display:grid;place-items:center;text-align:center;overflow:hidden;isolation:isolate;padding:6rem 4vw 9rem}
+.agenda .bg{position:absolute;inset:0;z-index:-2;background:url(img/hero.webp) center 30%/cover;filter:blur(2px) brightness(.32) saturate(1.2);transform:scale(1.05)}
+.agenda .big{font:900 clamp(3.4rem,13vw,11rem)/.8 var(--sans);letter-spacing:-.05em;text-transform:uppercase;color:rgba(255,255,255,.2)}
+.agenda .big + .script{display:block;font-size:clamp(4rem,12vw,10rem);line-height:.7;margin-top:-.32em}
+.agenda .box{display:inline-block;margin-top:3.4rem;padding:2rem;border-radius:26px;border:2.5px solid #ffd6ea;box-shadow:0 0 10px var(--neon),0 0 30px var(--neon),inset 0 0 14px var(--neon)}
+.agenda .box a.res{display:inline-flex;gap:.6rem;align-items:center;background:#fff;color:var(--night);font-weight:600;padding:1rem 1.6rem;border-radius:14px}
+.agenda .box a.res:hover{background:var(--blush)}
+.agenda address{font-style:normal;margin-top:2.4rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2.4rem;font-size:.92rem;color:rgba(255,255,255,.85)}
+.agenda address a{border-bottom:1px solid rgba(255,255,255,.35)}
+footer{background:var(--night);color:rgba(255,255,255,.55);font-size:.78rem;padding:2rem 4vw 7rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+footer a{color:var(--blush)}
+
+/* ---------- RESERVA (Booksy dentro de la web) ---------- */
+.bk{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(20,18,20,.7);backdrop-filter:blur(6px)}
+.bk.on{display:grid}
+.bk .sheet{width:min(560px,100vw);height:min(860px,100svh);background:#fff;color:var(--night);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.bk header{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:.9rem 1rem .9rem 1.2rem;background:var(--night);color:#fff}
+.bk header b{display:block;font-size:1rem}
+.bk header small{display:block;font-size:.78rem;color:var(--blush)}
+.bk header button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:1.3rem;cursor:pointer}
+.bk iframe{flex:1;width:100%;border:0;background:#fff}
+.bk .alt{padding:.7rem 1rem;font-size:.8rem;text-align:center;background:var(--paper)}
+.bk .alt a{text-decoration:underline}
+@media (max-width:600px){.bk .sheet{border-radius:0}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.h-copy h1 .l span,.h-copy .sign,.h-photo,.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="inicio">
+  <div class="aura" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+  <div class="top">
+    <a class="brand" href="#inicio"><img src="img/logo.svg" alt="Logo MP Hair Designer"><span>Maria Pink<small>Hair Designer</small></span></a>
+    <nav><a href="#trabajos">Trabajos</a><a href="#carta">Carta</a><a href="#maria">Maria</a><a href="#agenda">Agenda</a></nav>
+  </div>
+
+  <div class="h-copy">
+    <div class="kick lbl"><i></i>Castillejos 268 · Barcelona</div>
+    <h1><span class="l"><span>Ultra</span></span><span class="l"><span>blond</span></span></h1>
+    <span class="sign neon">de Maria Pink</span>
+    <p>Mechas, balayage y botox capilar con más de 14 años de oficio. Rubios luminosos, ondas de alfombra roja y un pelo que sale más sano de lo que entró.</p>
+    <div class="h-meta">
+      <div><b>4,9★</b><span>209 reseñas en Google</span></div>
+      <div><b>+14</b><span>años de experiencia</span></div>
+      <div><b>19,8K</b><span>en Instagram</span></div>
+    </div>
+    <a class="h-cta booksy" href="#">Reserva tu cita en Booksy
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+
+  <div class="h-photo">
+    <img src="img/hero.webp" alt="Melena rubia con ondas frente al neón MP del salón" fetchpriority="high">
+    <div class="tag"><b>Ultra Blond</b>desde 210 € · 4 h</div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div>
+  <span>Mechas</span><em>ultra blond</em><span>Balayage</span><em>botox capilar</em><span>Tratamientos orgánicos</span><em>ondas</em><span>Looks de evento</span><em>recogidos</em>
+  <span>Mechas</span><em>ultra blond</em><span>Balayage</span><em>botox capilar</em><span>Tratamientos orgánicos</span><em>ondas</em><span>Looks de evento</span><em>recogidos</em>
+</div></div>
+
+<!-- ================= GALERÍA ================= -->
+<section class="gal" id="trabajos">
+  <div class="pin">
+    <header>
+      <h2>Salen así<span class="script">del salón</span></h2>
+      <p>Todo es trabajo real de Maria, fotografiado frente a su neón. Desliza.</p>
+    </header>
+    <div class="track">
+      <figure class="card"><div class="ph"><img src="img/ondas-babylight.webp" alt="Rubio con raíz difuminada y ondas" loading="lazy"></div><figcaption><b>Raíz difuminada</b><span>Mechas</span></figcaption></figure>
+      <figure class="card"><div class="ph"><img src="img/platino.webp" alt="Rubio platino con ondas" loading="lazy"></div><figcaption><b>Platino</b><span>Ultra blond</span></figcaption></figure>
+      <figure class="card"><div class="ph"><img src="img/ondas-castano.webp" alt="Castaño brillante con ondas marcadas" loading="lazy"></div><figcaption><b>Castaño espejo</b><span>Ondas</span></figcaption></figure>
+      <figure class="card"><div class="ph"><img src="img/liso-ceniza.webp" alt="Rubio ceniza liso" loading="lazy"></div><figcaption><b>Ceniza</b><span>Mechas</span></figcaption></figure>
+      <figure class="card"><div class="ph"><img src="img/balayage-liso.webp" alt="Balayage miel en melena lisa" loading="lazy"></div><figcaption><b>Miel</b><span>Balayage</span></figcaption></figure>
+      <figure class="card"><div class="ph"><img src="img/liso-chocolate.webp" alt="Melena lisa chocolate con brillo" loading="lazy"></div><figcaption><b>Brillo extremo</b><span>Botox capilar</span></figcaption></figure>
+      <figure class="card"><div class="ph"><img src="img/recogido.webp" alt="Recogido rubio de evento" loading="lazy"></div><figcaption><b>Recogido</b><span>Evento</span></figcaption></figure>
+      <figure class="card"><div class="ph"><img src="img/liso-perla.webp" alt="Rubio perla liso" loading="lazy"></div><figcaption><b>Perla</b><span>Matiz</span></figcaption></figure>
+      <div class="card end"><a class="booksy" href="#">¿La tuya?<small>Reservar en Booksy</small></a></div>
+    </div>
+    <div class="bar"><i></i></div>
+  </div>
+</section>
+
+<!-- ================= ANTES / DESPUÉS ================= -->
+<section class="ba">
+  <div class="aura" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="rv">
+      <span class="lbl" style="color:var(--blush)">Antes · Después</span>
+      <h2>Del encrespado<span class="script neon">al brillo espejo</span></h2>
+      <p>Arrastra la línea. La misma clienta, antes y después de pasar por las manos de Maria: menos encrespado, más brillo y un castaño iluminado.</p>
+    </div>
+    <div class="cmp rv" id="cmp">
+      <img src="img/antes.webp" alt="Antes: melena castaña encrespada y sin brillo" loading="lazy">
+      <img class="after" src="img/despues.webp" alt="Después: castaño iluminado con brillo y ondas" loading="lazy">
+      <span class="tg a">Antes</span><span class="tg d">Después</span>
+      <div class="line"></div><div class="knob" aria-hidden="true">⇆</div>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+    </div>
+  </div>
+</section>
+
+<!-- ================= CARTA ================= -->
+<section class="carta" id="carta">
+  <div class="wrap">
+    <div class="side rv">
+      <span class="lbl" style="color:#b3466f">La carta completa</span>
+      <h2>Precios<br><span class="script">sin sorpresas</span></h2>
+      <p>Elige el largo de tu melena y la carta te enseña tu precio. Toca un servicio y reserva aquí mismo, sin salir de la web.</p>
+      <div class="sizes">
+        <span class="lbl">Tu melena</span>
+        <div class="sz" role="group" aria-label="Largo de melena"></div>
+        <small>Son precios «desde»: el final depende de tu pelo y Maria te lo confirma.</small>
+      </div>
+      <div class="note"><b>¿Primera vez con mechas?</b> Pide la mecha test (35 €): decoloración con protector K18 en un mechón, para ver cómo responde tu pelo antes de nada.</div>
+    </div>
+    <div class="rv">
+      <div class="cats" role="tablist" aria-label="Categorías"></div>
+      <ol class="menu" aria-live="polite"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARIA ================= -->
+<section class="maria" id="maria">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="pics rv">
+      <img class="p1" src="img/maria-shooting.webp" alt="Maria Pink peinando a una modelo en un shooting" loading="lazy">
+      <img class="p3" src="img/look-evento.webp" alt="Look de evento con ondas" loading="lazy">
+      <img class="p2" src="img/salon-neon.webp" alt="La entrada del salón con el logo MP" loading="lazy">
+    </div>
+    <div class="rv">
+      <span class="lbl" style="color:var(--blush)">Quién está detrás</span>
+      <blockquote><p>Más de catorce años cuidando melenas, de la silla del salón a los <span class="script">shootings</span> y las alfombras rojas.</p></blockquote>
+      <div class="nums">
+        <div><b>+14</b><span>años de oficio</span></div>
+        <div><b>4,9</b><span>de media en Google</span></div>
+        <div><b>209</b><span>reseñas</span></div>
+      </div>
+      <div class="revs">
+        <figure><blockquote>«Mejor en Barcelona! Muy satisfecha con el proceso y el resultado.»</blockquote><figcaption>Natalie · Pack color raíz y peinado · Booksy</figcaption></figure>
+        <figure><blockquote>«Me he hecho un alisado orgánico y estoy encantada! Súper recomendable.»</blockquote><figcaption>Noelia · Tratamiento orgánico · Booksy</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AGENDA ================= -->
+<section class="agenda" id="agenda">
+  <div class="bg" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+  <div class="rv">
+    <div class="big">Agenda</div><span class="script neon">tu cita</span>
+    <div><div class="box"><a class="res booksy" href="#">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Quiero reservar</a></div></div>
+    <address>
+      <a href="https://maps.google.com/?q=Calle+de+los+Castillejos+268,+08026+Barcelona" target="_blank" rel="noopener">C/ de los Castillejos 268, local 4 · Barcelona</a>
+      <a href="tel:+34931473619">931 47 36 19</a>
+      <a href="https://www.instagram.com/mariapink.stylist/" target="_blank" rel="noopener">@mariapink.stylist</a>
+    </address>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 MP Hair Designer · Maria Pink · Barcelona</span>
+  <span>Propuesta de web hecha con cariño por <a href="https://agenciasingular.es" target="_blank" rel="noopener">Agencia Singular</a> · <a href="https://meetings-eu1.hubspot.com/paula-lara" target="_blank" rel="noopener">¿La vemos en 10 min?</a></span>
+</footer>
+
+<div class="bk" id="bk" role="dialog" aria-modal="true" aria-label="Reservar en Booksy">
+  <div class="sheet">
+    <header><div><b id="bk-t">Reserva tu cita</b><small id="bk-s">Elige el servicio y tu hora</small></div><button type="button" id="bk-x" aria-label="Cerrar">×</button></header>
+    <iframe id="bk-f" title="Reserva en Booksy" loading="lazy"></iframe>
+    <div class="alt">¿No carga? <a href="#" class="booksy">Abre Booksy en otra pestaña</a></div>
+  </div>
+</div>
+
+<nav class="dock" aria-label="Accesos rápidos">
+  <img src="img/logo.svg" alt="">
+  <a class="hide-m" href="#trabajos">Trabajos</a><a class="hide-m" href="#carta">Precios</a>
+  <a class="go booksy" href="#">Reservar</a>
+</nav>
+
+<script>
+(()=>{
+  const B='https://booksy.com/es-es/33997_maria-pink-desing-hair_peluqueria_48863_barcelona';
+  const W='https://booksy.com/widget-2021/index.html?id=33997&country=es&lang=es&mode=dialog&theme=default';
+  const bk=document.getElementById('bk'),bf=document.getElementById('bk-f'),bt=document.getElementById('bk-t'),bs=document.getElementById('bk-s');
+  // Booksy solo se deja incrustar en una web normal; en vistas previas (p. ej. Claude) se abre en pestaña nueva
+  const canEmbed=/(^|\.)agenciasingular\.es$|github\.io$|^localhost$|^$/.test(location.hostname)&&window.top===window.self;
+  function openBk(name,sub){ if(!canEmbed){window.open(B,'_blank','noopener');return}
+    if(!bf.src)bf.src=W;
+    bt.textContent=name?'Has elegido: '+name:'Reserva tu cita';
+    bs.textContent=name?(sub||'')+' · pulsa «Reservar» junto a este servicio':'Elige el servicio y tu hora';
+    bk.classList.add('on'); document.body.style.overflow='hidden'; }
+  function closeBk(){bk.classList.remove('on');document.body.style.overflow=''}
+  document.getElementById('bk-x').addEventListener('click',closeBk);
+  bk.addEventListener('click',e=>{if(e.target===bk)closeBk()});
+  addEventListener('keydown',e=>{if(e.key==='Escape')closeBk()});
+  document.querySelectorAll('a.booksy').forEach(a=>{a.href=B;a.target='_blank';a.rel='noopener';
+    if(!a.closest('.alt'))a.addEventListener('click',e=>{e.preventDefault();openBk()})});
+
+  // revelado al entrar en pantalla
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  // galería: scroll vertical -> desplazamiento horizontal
+  const gal=document.querySelector('.gal'),track=gal.querySelector('.track'),bar=gal.querySelector('.bar i');
+  const mq=matchMedia('(max-width:760px)');
+  function size(){ if(mq.matches){gal.style.height='';return}
+    const extra=track.scrollWidth-innerWidth+innerWidth*.08; gal.style.height=(innerHeight+Math.max(extra,0))+'px'; }
+  function move(){ if(mq.matches)return;
+    const r=gal.getBoundingClientRect(),total=gal.offsetHeight-innerHeight;
+    const p=Math.min(1,Math.max(0,-r.top/total)),extra=track.scrollWidth-innerWidth+innerWidth*.08;
+    track.style.transform=`translate3d(${-p*extra}px,0,0)`; bar.style.width=(p*100)+'%'; }
+  let tk=false; addEventListener('scroll',()=>{if(!tk){requestAnimationFrame(()=>{move();tk=false});tk=true}},{passive:true});
+  addEventListener('resize',()=>{size();move()}); addEventListener('load',()=>{size();move()}); size();
+
+
+  // carta (precios de Booksy, nov. 2026; «desde» porque varían según el pelo)
+  const SZ=['XS','S','M','L','XL','XXL'];
+  const C=[
+   ['Mechas',[
+    ['Mechas','Decoloración a mano, con matiz',{S:160,M:185,L:230,XL:275,XXL:290},'3 h 30'],
+    ['Ultra blond','El rubio más claro, cuidado de principio a fin',{S:210,M:235},'4 h'],
+    ['Pack balayage','La oferta más pedida',250,'4 h'],
+    ['Arrastre','Arrastre, refuerzo y matiz, con lavado y peinado',{M:110,L:145},'2 h 30'],
+    ['Punto de luz frontal','Ilumina la cara sin tocar el resto',40,'1 h 30'],
+    ['Mecha test','Prueba con protector K18 antes de decolorar',35,'30 min'],
+    ['Metal detox','Protector L\'Oréal para balayage',30,'10 min']]],
+   ['Botox capilar',[
+    ['Botox capilar','Nutre, sella la cutícula y da brillo. No alisa',{XS:75,S:95,M:115,L:130,XL:150,XXL:160},'2 h'],
+    ['Botox post color','50 % de descuento justo después de mechas o color',55,'40 min']]],
+   ['Alisado orgánico',[
+    ['Tratamiento orgánico','Adiós al encrespado, sin químicos agresivos',{S:245,M:265,L:300,XL:350,XXL:390},'3 h 30'],
+    ['Alisado de flequillo','Solo el flequillo',50,'1 h 30'],
+    ['Primer lavado','Regalo para quien se hace el orgánico',0,'45 min']]],
+   ['Luce Luxury',[
+    ['Luce Luxury','Brillo intenso, puntas selladas y cero encrespado',{M:145,L:185},'1 h 30']]],
+   ['Color',[
+    ['Pack color raíz y peinado','Raíz, lavado, tratamiento y peinado',{S:60,M:70,L:80,XL:95},'2 h'],
+    ['Color raíz','Hasta 1,5 cm',25.95,'30 min'],
+    ['Gloss','Sin amoniaco: matiza o oscurece, no aclara',30,'25 min']]],
+   ['Corte y peinado',[
+    ['Pack corte y peinado','Con diagnóstico, champú y mascarilla',{S:49.99,M:59.99,L:65,XL:69.99},'1 h'],
+    ['Peinado','Diagnóstico y producto para tu tipo de pelo',{S:25,M:35,L:45,XL:55},'45 min'],
+    ['Corte de flequillo','',10,'5 min'],
+    ['Corte hombre','',20,'45 min'],
+    ['Servicio baby','Lavar, cortar y peinar, de 2 a 6 años',30,'45 min']]],
+   ['Nutrición',[
+    ['Nutrición caviar','Aminoácidos, brillo e hidratación',{S:45,M:50,L:60,XL:70},'1 h'],
+    ['Exfoliación, nutrición y corte','El reset completo',75,'1 h 10'],
+    ['Antirotura','',48,'5 min'],
+    ['Exfoliación capilar','',20,'5 min']]],
+   ['Recogidos',[
+    ['Recogido','Para bodas, eventos y shootings',{S:65,M:70,L:85},'1 h 30'],
+    ['Semirrecogido','',55,'1 h 30'],
+    ['Trenza de flequillo','',3.5,'30 min']]]
+  ];
+  const eur=n=>n===0?'Gratis':(Number.isInteger(n)?n:n.toFixed(2).replace('.',','))+' €';
+  let cat=0,talla='S';
+  const szBox=document.querySelector('.sz'),cats=document.querySelector('.cats'),menu=document.querySelector('.menu');
+  szBox.innerHTML=SZ.map(z=>`<button type="button" data-z="${z}" aria-pressed="${z===talla}">${z}</button>`).join('');
+  cats.innerHTML=C.map((c,i)=>`<button type="button" role="tab" data-i="${i}" aria-selected="${i===cat}">${c[0]}</button>`).join('');
+  function price(v){
+    if(typeof v==='number')return {t:eur(v),pre:v===0?'':'desde'};
+    if(v[talla]!=null)return {t:eur(v[talla]),pre:'desde · '+talla};
+    const ks=SZ.filter(z=>v[z]!=null),i=SZ.indexOf(talla);
+    const near=ks.reduce((a,z)=>Math.abs(SZ.indexOf(z)-i)<Math.abs(SZ.indexOf(a)-i)?z:a,ks[0]);
+    return {t:eur(v[near]),pre:'desde · '+near};
+  }
+  function draw(){
+    menu.innerHTML=C[cat][1].map(([n,d,v,t],k)=>{const p=price(v);return `<li style="animation-delay:${k*45}ms" class="${v===0?'gift':''}"><a href="${B}" data-n="${n}" data-s="${typeof v==='number'?'':'melena '+(v[talla]!=null?talla:'')}" data-p="${p.t}"><div><h3>${n}</h3>${d?`<small>${d}</small>`:''}</div><div class="p">${p.t}<span>${[p.pre,t].filter(Boolean).join(' · ')}</span></div></a></li>`}).join('');
+  }
+  menu.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();
+    openBk(a.dataset.n+(a.dataset.s&&a.dataset.s!=='melena '?' · '+a.dataset.s.replace('melena ','melena '):''),'desde '+a.dataset.p)});
+  szBox.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;talla=b.dataset.z;szBox.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+  cats.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=+b.dataset.i;cats.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));draw()});
+  draw();
+  // antes / después
+  const c=document.getElementById('cmp'),r=c.querySelector('input');
+  r.addEventListener('input',()=>c.style.setProperty('--x',r.value+'%'));
+})();
+</script>
+</body>
+</html>
