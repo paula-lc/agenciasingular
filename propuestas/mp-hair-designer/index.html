@@ -153,6 +153,10 @@ a{color:inherit;text-decoration:none}
 .sz button{min-width:52px;height:52px;padding:0 .8rem;border-radius:999px;border:1.5px solid var(--night);background:transparent;color:var(--night);font:700 .95rem/1 var(--sans);cursor:pointer;transition:background .3s,color .3s,box-shadow .3s}
 .sz button[aria-pressed=true]{background:var(--night);color:#fff;box-shadow:0 0 0 4px var(--blush)}
 .sz button:focus-visible{outline:3px solid var(--neon);outline-offset:2px}
+.guide{list-style:none;margin:1rem 0 0;padding:0;border-left:2px solid var(--pink)}
+.guide li{display:flex;gap:.8rem;align-items:baseline;padding:.32rem 0 .32rem .9rem;font-size:.88rem;color:#5a4a52;position:relative}
+.guide li::before{content:"";position:absolute;left:-2px;top:50%;width:10px;height:2px;background:var(--pink)}
+.guide b{min-width:2.2rem;color:var(--night)}
 .sizes small{display:block;margin-top:.7rem;color:#8a6c79;font-size:.8rem}
 .carta .note{margin-top:1.6rem;padding:1rem 1.2rem;border-radius:16px;background:#fff;border:1px dashed var(--pink);font-size:.9rem}
 .carta .note b{color:#b3466f}
@@ -173,6 +177,20 @@ a{color:inherit;text-decoration:none}
 .menu .p span{display:block;font:500 .64rem/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#a47c8c}
 .menu .gift .p{color:#b3466f}
 @media (max-width:860px){.carta .wrap{grid-template-columns:1fr}.carta .side{position:static}}
+
+/* ---------- ANTES DE RESERVAR ---------- */
+.info{position:relative;background:var(--night);padding:clamp(5rem,9vw,8rem) 0}
+.info h2{margin:0 0 3rem;font:900 clamp(2.4rem,5vw,4.4rem)/.95 var(--sans);letter-spacing:-.05em;text-transform:uppercase}
+.info h2 .script{font-size:1.2em;margin-left:.1em}
+.info-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+.info article{padding:1.8rem;border-radius:24px;border:1.5px solid rgba(255,214,234,.55);box-shadow:0 0 18px rgba(255,79,168,.18),inset 0 0 18px rgba(255,79,168,.08);display:flex;flex-direction:column;gap:.7rem}
+.info article:nth-child(2){transform:translateY(2rem)}
+.info .lbl{color:var(--blush)}
+.info h3{margin:0;font:700 1.45rem/1.15 var(--sans);letter-spacing:-.02em}
+.info p{margin:0;color:rgba(255,255,255,.78);font-weight:300;font-size:.98rem}
+.info .pill{align-self:start;margin-top:auto;padding:.8rem 1.2rem;border-radius:999px;background:#fff;color:var(--night);font-weight:600;font-size:.88rem}
+.info .pill:hover{background:var(--blush)}
+@media (max-width:860px){.info-row{grid-template-columns:1fr}.info article:nth-child(2){transform:none}}
 
 /* ---------- MARIA ---------- */
 .maria{position:relative;padding:clamp(6rem,12vw,10rem) 0;background:var(--night2);overflow:hidden}
@@ -309,13 +327,46 @@ footer a{color:var(--blush)}
       <div class="sizes">
         <span class="lbl">Tu melena</span>
         <div class="sz" role="group" aria-label="Largo de melena"></div>
-        <small>Son precios «desde»: el final depende de tu pelo y Maria te lo confirma.</small>
+        <ul class="guide" aria-label="Guía de largos">
+          <li><b>S</b><span>corta, por encima de los hombros</span></li>
+          <li><b>M</b><span>a los hombros</span></li>
+          <li><b>L</b><span>al busto</span></li>
+          <li><b>XL</b><span>del pecho a la cintura</span></li>
+          <li><b>XXL</b><span>a partir de la cintura</span></li>
+        </ul>
+        <small>Medidas aproximadas. Son precios «desde»: el final depende de tu pelo.</small>
       </div>
       <div class="note"><b>¿Primera vez con mechas?</b> Pide la mecha test (35 €): decoloración con protector K18 en un mechón, para ver cómo responde tu pelo antes de nada.</div>
     </div>
     <div class="rv">
       <div class="cats" role="tablist" aria-label="Categorías"></div>
       <ol class="menu" aria-live="polite"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ANTES DE RESERVAR ================= -->
+<section class="info">
+  <div class="wrap">
+    <h2 class="rv">Antes de <span class="script neon">reservar</span></h2>
+    <div class="info-row">
+      <article class="rv">
+        <span class="lbl">Presupuesto a medida</span>
+        <h3>¿No sabes qué pedir?</h3>
+        <p>Mándanos una foto donde se vea bien el largo, el color y cómo está tu pelo. Te respondemos con un presupuesto hecho a tu medida.</p>
+        <a class="pill" href="https://ig.me/m/mariapink.stylist" target="_blank" rel="noopener">Enviar foto por Instagram</a>
+      </article>
+      <article class="rv">
+        <span class="lbl">#cuotas</span>
+        <h3>Paga a plazos desde 200 €</h3>
+        <p>Financia tu corte, color o tratamiento en cómodos plazos. Sin comisión con tarjeta Caixa Visa; con otras tarjetas, una comisión pequeña al abrir la financiación.</p>
+        <a class="pill" href="https://ig.me/m/mariapink.stylist" target="_blank" rel="noopener">Pregúntanos por mensaje</a>
+      </article>
+      <article class="rv">
+        <span class="lbl">Recordatorio</span>
+        <h3>¿Tienes que cancelar?</h3>
+        <p>Avísanos con antelación, por favor. Así podemos ofrecer tu hueco a otra persona que lo necesite.</p>
+      </article>
     </div>
   </div>
 </section>
