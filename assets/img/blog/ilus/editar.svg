@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" width="640" height="290" role="img" aria-label="Antes: foto torcida y con un filtro naranja. Después: enderezada, recortada y con sus colores reales"><title>Antes: foto torcida y con un filtro naranja. Después: enderezada, recortada y con sus colores reales</title><style>
+.t{stroke:#261f14;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.c{fill:#EBE7D0}.w{fill:#f7f3e3}.p{fill:#2c4763}.r{fill:#bf2f5a}.m{fill:#fab419}.n{fill:none}.k{fill:#261f14}.o{fill:#ed5921}
+.lbl{font-family:"Courier New",Courier,monospace;font-weight:700;font-size:19px;letter-spacing:.04em;fill:#261f14;stroke:none;text-anchor:middle}
+.big{font-size:17px}
+[class*="a-"]{transform-box:fill-box;transform-origin:center}
+.a-pop{animation:pop 2.4s ease-in-out infinite}
+.a-brillo{animation:brillo 2.4s ease-in-out infinite}
+.a-pasos{animation:pasos 1.6s steps(1) infinite}
+.a-pasos2{animation:pasos 1.6s steps(1) infinite;animation-delay:.8s}
+.a-rayo{animation:rayo 1.8s ease-in-out infinite}
+.a-latido{animation:latido 1.4s ease-in-out infinite}
+.a-baja{animation:baja 2s ease-in-out infinite}
+.a-limpia{animation:limpia 2.2s ease-in-out infinite}
+.a-tick{animation:tick 4.8s ease-out infinite;opacity:0}
+@keyframes pop{0%,100%{transform:scale(1) rotate(-6deg)}50%{transform:scale(1.12) rotate(6deg)}}
+@keyframes brillo{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes pasos{0%{opacity:1}50%{opacity:.15}}
+@keyframes rayo{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes baja{0%,100%{transform:translateY(-10px)}50%{transform:translateY(10px)}}
+@keyframes limpia{0%,100%{transform:translateX(-14px) rotate(-8deg)}50%{transform:translateX(14px) rotate(8deg)}}
+@keyframes tick{0%,8%{opacity:0;transform:scale(.3)}16%,100%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}}
+</style><g class="t"><rect class="k" x="26" y="36" width="250" height="220"/><rect class="w" x="20" y="30" width="250" height="220"/><g transform="rotate(-8 145 135)"><rect class="c" x="50" y="60" width="190" height="150"/><rect class="c" x="80" y="110" width="130" height="100"/><path class="r" d="M72 110 h146 l-10 -22 h-126z"/><rect class="p" x="94" y="132" width="50" height="50"/><rect class="m" x="158" y="130" width="34" height="80"/><rect class="o" x="50" y="60" width="190" height="150" opacity=".55" stroke="none"/><rect x="50" y="60" width="190" height="150" fill="#bf2f5a" opacity=".25" stroke="none"/><rect class="n" x="50" y="60" width="190" height="150"/></g><rect class="k" x="376" y="36" width="250" height="220"/><rect class="w" x="370" y="30" width="250" height="220"/><rect class="c" x="400" y="60" width="190" height="150"/><rect class="c" x="430" y="110" width="130" height="100"/><path class="r" d="M422 110 h146 l-10 -22 h-126z"/><rect class="p" x="444" y="132" width="50" height="50"/><rect class="m" x="508" y="130" width="34" height="80"/><rect class="n" x="400" y="60" width="190" height="150"/><path class="n" d="M290 140 h60 m-14 -12 l14 12 l-14 12" stroke-width="4"/><g><circle class="r" cx="250" cy="46" r="20"/><path class="n" d="M242 38 l16 16 M258 38 l-16 16" stroke="#EBE7D0" stroke-width="4"/></g><g class="a-pop"><circle class="m" cx="600" cy="46" r="20"/><path class="n" d="M591 46 l6 7 l12 -14" stroke-width="4"/></g><text class="lbl" x="145" y="278">TORCIDA Y CON FILTRO</text><text class="lbl" x="495" y="278">RECTA Y TAL CUAL</text></g></svg>

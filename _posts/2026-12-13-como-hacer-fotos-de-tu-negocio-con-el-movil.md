@@ -20,6 +20,9 @@ La buena noticia: el móvil que llevas en el bolsillo es más que suficiente. Lo
 2. **Ordena lo que sale en el plano.** La fregona, el cargador, la bolsa de la compra, el bote de cosas varias del mostrador. Si no lo pondrías en el escaparate, fuera de la foto.
 3. **Activa la cuadrícula.** En iPhone: *Ajustes → Cámara → Cuadrícula*. En Android: abre la cámara, entra en *Ajustes* y busca *Líneas de cuadrícula*. Te ayuda a que las paredes y las baldas salgan rectas.
 
+![La misma foto con la lente sucia sale borrosa; con la lente limpia, nítida](/assets/img/blog/ilus/lente.svg)
+*Misma tarta, mismo móvil. Solo cambia una pasada de camiseta por la lente.*
+
 ## La luz: el 80 % del resultado
 
 Si solo te quedas con un apartado, que sea este.
@@ -31,14 +34,23 @@ Si solo te quedas con un apartado, que sea este.
 - **Mejor día nublado que sol directo.** Las nubes son un difusor gigante. Si te da el sol de lleno, una cortina blanca o una sábana hacen el mismo papel.
 - **Elige la hora.** Prueba a la misma hora varios días y quédate con la que mejor luz da a tu local. Suele ser a media mañana.
 
+![Vista desde arriba: con la ventana al lado el producto sale iluminado; con la ventana detrás sale una silueta](/assets/img/blog/ilus/luz.svg)
+*Visto desde arriba: la ventana a un lado ilumina; la ventana detrás te deja una sombra chinesca.*
+
 ## Encuadre: dónde pones el móvil
 
 - **Acércate con los pies, no con los dedos.** El zoom de pellizcar en la pantalla pierde calidad. Si tu móvil tiene botones de *2x* o *3x*, esos sí son buenos: usan otra lente.
 - **Vertical u horizontal según dónde vaya.** Vertical para Instagram y estados de WhatsApp. Horizontal para la web y la portada de tu ficha de Google. Si dudas, haz las dos.
+
+![El zoom con los dedos pixela la foto; acercarse andando la deja nítida](/assets/img/blog/ilus/zoom.svg)
+*El zoom de pellizco inventa píxeles. Dos pasos adelante, no.*
 - **Altura de los ojos para personas y espacios.** Ni desde arriba ni desde el suelo, salvo que lo busques a propósito.
 - **Desde arriba para lo que va en la mesa.** Tartas vistas por encima, un tablero de uñas, herramientas ordenadas: el plano cenital es limpio y funciona siempre.
 - **A tres cuartos para el producto.** Ligeramente de lado y un poco desde arriba se ve el volumen. De frente total queda plano.
 - **Usa la cuadrícula para colocar.** Lo importante, en uno de los cruces de líneas y no siempre en el centro. Deja aire alrededor.
+
+![Vista lateral de una tarta con el móvil desde arriba, a tres cuartos y de frente](/assets/img/blog/ilus/angulos.svg)
+*Desde arriba o a tres cuartos se ve la forma. De frente, todo queda plano.*
 
 ## Enfoque y brillo: dos toques en la pantalla
 
@@ -46,6 +58,9 @@ Si solo te quedas con un apartado, que sea este.
 - **Baja el brillo un pelín.** Al tocar, aparece un sol junto al recuadro: arrástralo hacia abajo. Es mejor una foto un poco oscura (se arregla) que una quemada (no se arregla).
 - **Bloquea si vas a hacer varias.** Mantén el dedo pulsado hasta que salga *Bloqueo AE/AF* (o algo parecido en Android) y el móvil dejará de cambiar de idea entre foto y foto.
 - **Cuidado con el modo retrato.** Difumina el fondo y queda resultón, pero se come bordes de pelo, flores y tazas. Revisa siempre la foto ampliada.
+
+![Pantalla del móvil con la cuadrícula, la tarta en un cruce de líneas, el dedo tocando para enfocar y el sol bajando](/assets/img/blog/ilus/cuadricula.svg)
+*Lo importante en un cruce de líneas, un toque para enfocar y el sol un poco hacia abajo.*
 
 ## Las fotos que tu negocio necesita (sí, todas)
 
@@ -57,6 +72,9 @@ No necesitas cien fotos. Necesitas estas, bien hechas, y renovarlas de vez en cu
 - **Las manos.** Cortando, decorando, soldando, pintando uñas. Transmiten oficio sin necesidad de poner cara.
 - **Tu producto o trabajo estrella.** El que más vendes o del que más orgullosa estás.
 - **Un detalle.** Una textura, una herramienta, el envoltorio, el sello de la casa.
+
+![Seis fotos tipo polaroid: fachada, interior, tú trabajando, las manos, tu estrella y un detalle](/assets/img/blog/ilus/fotos-que-necesitas.svg)
+*Tu kit básico: seis fotos y ya tienes ficha, web e Instagram cubiertos.*
 
 Y según tu sector:
 
@@ -73,6 +91,9 @@ La app de fotos que ya trae tu móvil basta:
 3. **Un toque de brillo o exposición** si quedó oscura.
 4. **Nada de filtros fuertes.** Lo que se ve en la foto tiene que ser lo que la clienta encuentra al llegar. Si no, la primera impresión en persona es una decepción.
 5. **Edita todas igual.** Mismos ajustes, mismo tono. Así tu ficha y tu web parecen de la misma casa.
+
+![Antes: foto torcida con filtro naranja. Después: recta y con sus colores reales](/assets/img/blog/ilus/editar.svg)
+*Enderezar y quitar el filtro: dos minutos y parece otra foto.*
 
 ## Dónde usarlas
 

@@ -19,3 +19,8 @@
 .blog-reel__nota { font-size: 14px; margin: 0; opacity: .85; }
 .blog-reel figcaption { margin-top: 10px; font-size: 15px; }
 .blog-entrada .prose img { max-width: 100%; height: auto; border: var(--line); }
+
+/* Ilustraciones explicativas (SVG en /assets/img/blog/ilus/): sin marco, con pie en máquina de escribir */
+.blog-entrada .prose p:has(> img[src*="/ilus/"]) { margin: 28px 0 32px; text-align: center; }
+.blog-entrada .prose img[src*="/ilus/"] { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto 10px; border: 0; }
+.blog-entrada .prose p:has(> img[src*="/ilus/"]) em { display: block; font-style: normal; font-family: var(--font-typewriter); font-size: 15px; line-height: 1.4; }
