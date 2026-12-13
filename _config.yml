@@ -1,0 +1,19 @@
+# Configuración de Jekyll, el programa con el que GitHub Pages monta la web.
+# Las páginas HTML de siempre se publican tal cual; Jekyll solo «cocina»
+# los archivos que empiezan con un bloque --- (el blog y sus entradas).
+title: Agencia Singular
+url: https://agenciasingular.es
+lang: es
+timezone: Europe/Madrid
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+
+# Cada entrada del blog queda en agenciasingular.es/blog/nombre-de-la-entrada/
+permalink: /blog/:title/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: entrada }

@@ -27,3 +27,4 @@ User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://agenciasingular.es/sitemap.xml
+Sitemap: https://agenciasingular.es/sitemap-blog.xml

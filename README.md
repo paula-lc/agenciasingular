@@ -23,7 +23,17 @@ diagnosticos/ · scripts/diagnostico/    Datos de cada diagnóstico y el generad
 scripts/foto-hero.py                    Prepara una foto para la portada (tamaño y tono azul)
 robots.txt · sitemap.xml · llms.txt     SEO y visibilidad en IA
 site.webmanifest · favicon.svg
+_posts/                                 Entradas del blog en Markdown (se crean desde /admin)
+_layouts/ · _includes/                  Plantillas del blog (Jekyll, lo monta GitHub Pages solo)
+blog/                                   Índice del blog y feed.xml
+admin/                                  Panel del blog (Sveltia CMS): agenciasingular.es/admin
+assets/css/blog.css                     Estilos propios del blog (sin minificar)
+sitemap-blog.xml                        Sitemap del blog, se genera solo
 ```
+
+## Blog
+
+Se publica desde **agenciasingular.es/admin** (Sveltia CMS) entrando con un token de GitHub. Cada entrada es un archivo en `_posts/` y GitHub Pages la monta con Jekyll en 1-2 minutos. Las páginas HTML de siempre no tienen cabecera `---`, así que Jekyll las copia tal cual. El reel de Instagram se pega como enlace en el campo «Reel» y solo se carga cuando la visitante pulsa el botón.
 
 ## Secciones de la landing
 

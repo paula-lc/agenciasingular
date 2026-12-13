@@ -1,0 +1,54 @@
+# Configuración del panel del blog (Sveltia CMS).
+# Cada vez que pulsas «Publicar» en /admin, el panel guarda un archivo en
+# _posts/ del repositorio y GitHub Pages vuelve a montar la web (1-2 minutos).
+
+backend:
+  name: github
+  repo: paula-lc/agenciasingular
+  branch: main
+  commit_messages:
+    create: "Blog: nueva entrada «{{slug}}»"
+    update: "Blog: cambios en «{{slug}}»"
+    delete: "Blog: borrar «{{slug}}»"
+    uploadMedia: "Blog: subir imagen {{path}}"
+    deleteMedia: "Blog: borrar imagen {{path}}"
+
+site_url: https://agenciasingular.es
+display_url: https://agenciasingular.es/blog/
+locale: es
+
+# Dónde se guardan las fotos que subes desde el panel
+media_folder: assets/img/blog
+public_folder: /assets/img/blog
+
+# Sveltia convierte las fotos a WebP al subirlas (pesan menos y la web va más rápida)
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
+
+collections:
+  - name: blog
+    label: Blog
+    label_singular: Entrada
+    description: Guías y trucos para negocios. Cada entrada puede llevar un reel de Instagram.
+    folder: _posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}} · {{date | date('DD/MM/YYYY')}}"
+    fields:
+      - { name: title, label: "Título", widget: string, hint: "Lo que buscaría tu clienta. Ej.: Cómo hacer fotos de tu negocio con el móvil" }
+      - { name: description, label: "Resumen para Google (1-2 frases)", widget: text, hint: "Sale debajo del título en Google y en la lista del blog. Máximo unos 155 caracteres." }
+      - { name: date, label: "Fecha", widget: datetime, format: "YYYY-MM-DD HH:mm:ss ZZ", hint: "Si pones una fecha futura, la entrada no se verá hasta ese día... y solo cuando vuelvas a publicar algo." }
+      - { name: etiqueta, label: "Etiqueta", widget: select, options: [Guía, Fotografía, Web, Google, Casos], default: Guía }
+      - { name: reel, label: "Reel de Instagram (enlace)", widget: string, required: false, pattern: ['^https://www\.instagram\.com/(reel|p)/[A-Za-z0-9_-]+/?(\?.*)?$', "Pega el enlace del reel: https://www.instagram.com/reel/…"], hint: "En Instagram: abre el reel → ··· → Copiar enlace. Déjalo vacío si no hay reel." }
+      - { name: image, label: "Foto de portada", widget: image, required: false, hint: "Horizontal, mejor una foto tuya. Se usa también al compartir el enlace en WhatsApp." }
+      - { name: image_alt, label: "Descripción de la foto", widget: string, required: false, hint: "Qué se ve en la foto, para quien no puede verla. Ej.: Manos de pastelera decorando una tarta" }
+      - { name: resumen, label: "Resumen en 30 segundos (opcional)", widget: list, required: false, field: { name: punto, label: Punto, widget: string }, hint: "3-4 frases cortas. Salen en una caja al principio." }
+      - { name: body, label: "Texto", widget: markdown, hint: "Usa «Título 2» para cada apartado. Negrita para lo importante." }

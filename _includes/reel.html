@@ -1,0 +1,27 @@
+{% comment %}
+  Reel de Instagram «a demanda»: no carga nada de Instagram hasta que la
+  persona pulsa el botón (la página va más rápida y no hay cookies de Meta
+  sin permiso). Uso: {% include reel.html url="https://www.instagram.com/reel/XXXX/" %}
+{% endcomment %}
+{%- assign reel_url = include.url | split: "?" | first -%}
+<figure class="blog-reel" data-reel="{{ reel_url }}">
+  <div class="blog-reel__marco">
+    <p class="blog-reel__titular">Míralo en 30 segundos</p>
+    <button type="button" class="btn btn--yellow blog-reel__play">▶ Ver el reel aquí</button>
+    <p class="blog-reel__nota">Al pulsar se carga Instagram.</p>
+  </div>
+  <figcaption><a href="{{ reel_url }}" target="_blank" rel="noopener">O ábrelo en Instagram</a></figcaption>
+</figure>
+<script>
+(function () {
+  var fig = document.currentScript.previousElementSibling;
+  fig.querySelector('.blog-reel__play').addEventListener('click', function () {
+    var url = fig.getAttribute('data-reel');
+    fig.querySelector('.blog-reel__marco').outerHTML =
+      '<blockquote class="instagram-media" data-instgrm-permalink="' + url + '" data-instgrm-version="14" style="margin:0;max-width:100%;min-width:0"><a href="' + url + '">Ver en Instagram</a></blockquote>';
+    if (window.instgrm) { window.instgrm.Embeds.process(); return; }
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.instagram.com/embed.js';
+    document.body.appendChild(s);
+  });
+})();
+</script>

@@ -1,0 +1,49 @@
+---
+title: Blog de Agencia Singular · Guías prácticas para tu negocio
+description: Guías cortas y prácticas para que tu negocio se vea bien en Google, en tu web y en Instagram. Escritas por tu niñera digital, sin tecnicismos.
+---
+{%- assign meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," -%}
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+{% include head.html %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+{% include cabecera.html %}
+
+  <main id="main" class="guia blog-indice">
+    <div class="page-wrap">
+      <section class="section section--blue article-hero">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Migas de pan">
+            <ol><li><a href="/">Inicio</a></li><li aria-current="page">Blog</li></ol>
+          </nav>
+          <p class="guia__kicker">Blog · Edición de barrio</p>
+          <h1>Trucos de niñera para tu negocio</h1>
+          <p>Guías cortas y prácticas para que te encuentren y te elijan: fotos, web, ficha de Google. Somos niñeras y somos fieras 🐆.</p>
+        </div>
+      </section>
+
+      <div class="container blog-lista">
+        {% for post in site.posts %}
+        {%- assign m = post.date | date: "%-m" | minus: 1 -%}
+        <article class="blog-tarjeta">
+          {% if post.image and post.image != "" %}<a class="blog-tarjeta__img" href="{{ post.url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.image }}" alt="" loading="lazy" decoding="async"></a>{% endif %}
+          <div class="blog-tarjeta__txt">
+            <p class="blog-tarjeta__meta">{{ post.etiqueta | default: "Guía" }} · <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d" }} de {{ meses[m] }} de {{ post.date | date: "%Y" }}</time>{% if post.reel and post.reel != "" %} · con reel{% endif %}</p>
+            <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
+            <p>{{ post.description }}</p>
+            <a class="btn btn--yellow" href="{{ post.url }}">Leer la guía</a>
+          </div>
+        </article>
+        {% else %}
+        <p>Muy pronto, la primera guía.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </main>
+
+{% include pie.html %}
+</body>
+</html>

@@ -1,0 +1,21 @@
+/* Blog: solo lo que no existe ya en styles.css (la guía pone el resto). Tokens de :root, nada de colores sueltos. */
+.blog-lista { display: grid; gap: 32px; padding-block: var(--section-y); max-width: 920px; }
+.blog-tarjeta { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--crema); border: var(--line); box-shadow: var(--shadow-stamp-lg); }
+.blog-tarjeta__img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: var(--line); }
+.blog-tarjeta__txt { padding: clamp(20px, 4vw, 36px); }
+.blog-tarjeta__txt h2 { font-family: var(--font-display); font-size: clamp(24px, 3.2vw, 34px); line-height: 1.1; margin: .2em 0 .4em; }
+.blog-tarjeta__txt h2 a { color: inherit; text-decoration: none; }
+.blog-tarjeta__txt h2 a:hover { text-decoration: underline; text-decoration-color: var(--rojo); }
+.blog-tarjeta__meta { font-family: var(--font-typewriter); text-transform: uppercase; letter-spacing: .06em; font-size: 14px; margin: 0; }
+@media (min-width: 760px) { .blog-tarjeta:has(.blog-tarjeta__img) { grid-template-columns: 2fr 3fr; } .blog-tarjeta__img img { height: 100%; aspect-ratio: auto; border-bottom: 0; border-right: var(--line); } }
+
+.blog-portada { margin: 0 0 32px; }
+.blog-portada img { display: block; width: 100%; height: auto; border: var(--line); box-shadow: var(--shadow-stamp-lg); }
+
+.blog-reel { margin: 0; }
+.blog-reel__marco { aspect-ratio: 9 / 16; max-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center;
+  background: var(--pizarra); color: var(--crema); border: var(--line); box-shadow: var(--shadow-stamp-lg); }
+.blog-reel__titular { font-family: var(--font-gothic); font-size: 38px; line-height: 1; text-transform: uppercase; margin: 0; color: var(--mostaza); }
+.blog-reel__nota { font-size: 14px; margin: 0; opacity: .85; }
+.blog-reel figcaption { margin-top: 10px; font-size: 15px; }
+.blog-entrada .prose img { max-width: 100%; height: auto; border: var(--line); }
