@@ -2653,7 +2653,7 @@ input[type="checkbox"]:not(:has(+ .menu__caja)):not(.chip input):not([data-add-c
 .tablon--portada details.tablon__notas[open] > summary { margin-bottom: 6px; }
 
 /* Lema largo en el estallido: dos líneas que caben */
-.sx-motto--largo span:first-child { font-size: 26px; line-height: .95; white-space: normal; max-width: 78%; margin-inline: auto; }
+.sx-motto--largo span:first-child { font-size: 26px; line-height: .95; white-space: nowrap; margin-inline: auto; }
 @media (max-width: 720px) { .sx-motto--largo span:first-child { font-size: 16px; } }
 /* «La especialidad de la casa» dentro de la caja, sin pisar el borde */
 .tablon--portada .fila--destacada { padding-top: 36px; margin-top: 14px; }
