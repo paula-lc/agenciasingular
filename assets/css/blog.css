@@ -5,7 +5,7 @@
 .blog-kiosko { padding-block: clamp(28px, 5vw, 56px) var(--section-y); display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); grid-auto-flow: row dense; gap: 56px 40px; align-items: start; }
 .blog-kiosko > .breadcrumbs { grid-column: 1 / -1; }
 .blog-kiosko__cab { grid-column: 1 / -1; max-width: 560px; margin: 0; }
-@media (min-width: 760px) { .blog-kiosko__cab { grid-column: span 2; grid-row: span 2; align-self: center; } }
+@media (min-width: 760px) { .blog-kiosko__cab { grid-column: span 2; align-self: center; max-width: none; } .blog-kiosko__cab h1 { font-size: clamp(48px, 5.6vw, 80px); } }
 .blog-kiosko__cab h1 { font-family: var(--font-novelty); font-size: clamp(38px, 5vw, 62px); line-height: 1; color: var(--tinta); margin: 14px 0 16px; }
 .blog-kiosko__cab p:last-child { font-size: 19px; }
 .blog-revistas { display: contents; list-style: none; }
