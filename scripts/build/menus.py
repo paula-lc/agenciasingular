@@ -233,71 +233,13 @@ def tablon():
     return ('\n          <div class="tablon">\n            <section class="tablon__col">' + izq + '</section>\n            <section class="tablon__col">'
             + der + pie + '</section>\n          </div>')
 
-# ---------- Portada v2: dos opciones + a distancia + extras (marcador precios:portada) ----------
-def pv_precio(m):
-    tach = f'<s>{num(m["tachado"])} €</s> ' if m.get('tachado') and not m.get('tachadoTexto') else ''
-    fund = (f'<div data-founder><p class="pv-plan__precio">{tach}<b>{num(m["precio"])} €</b><small> + IVA</small></p>'
-            f'<p class="pv-plan__total">{num(con_iva(m["precio"]))} € en total, IVA incluido</p></div>')
-    if m.get('precioSinFundador'):
-        w = m['precioSinFundador']
-        fund += (f'<div data-web-price hidden><p class="pv-plan__precio"><b>{num(w)} €</b><small> + IVA</small></p>'
-                 f'<p class="pv-plan__total">{num(con_iva(w))} € en total, IVA incluido</p></div>')
-    return fund
-
-def pv_plan(m, lista, para, cls=''):
-    tag = f'<p class="pv-plan__tag">{esc(m["etiqueta"])}</p>' if m.get('etiqueta') else ''
-    items = ''.join(f'<li>{esc(x)}</li>' for x in lista)
-    return (f'<article class="pv-plan{cls} reveal" id="menu-{m["slug"]}">{tag}<p class="pv-plan__para">{esc(para)}</p>'
-            f'<h3 class="pv-plan__n">{esc(m["nombre"])}</h3>{pv_precio(m)}'
-            f'<p class="pv-plan__sello" data-founder>Precio fundador</p>'
-            f'<ul class="pv-plan__lista">{items}</ul>'
-            f'<p class="pv-plan__plazo"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"/></svg>{esc(m["plazo"])}</p>'
-            f'<a class="btn btn--yellow" href="#contacto" data-interes="diagnostico" data-track="cta-diagnostico-{m["slug"]}">Empieza por el diagnóstico gratis</a></article>')
-
-def portada():
-    por = {m['num']: m for m in D['menus']}
-    ce, en, dist = por[1], por[2], por[3]
-    ce_items = [n for n, _ in ce['platos']]
-    en_items = [en['platos'][1][0]] + [n for n in ce_items if not n.startswith('Botón de reservar')]
-    planes = {p['slug']: p for p in D['planes']}
-    carta = {p['slug']: p for g in D['carta'] for p in g['platos']}
-    def extra(nombre, precio, nota, desde=False, mensual=False):
-        u = ' €/mes' if mensual else ' €'
-        pre = 'desde ' if desde else ''
-        tot = '' if desde else f'<small>{num(con_iva(precio))}{u} IVA incl.</small>'
-        return (f'<li><span class="pv-extra__n">{esc(nombre)}</span><span class="pv-extra__d">{esc(nota)}</span>'
-                f'<span class="pv-extra__p">{pre}{num(precio)}{u} + IVA{tot}</span></li>')
-    con_web = dist['precio'] + (dist.get('suplementoWeb') or 0)
-    f, wc, tr = carta['fotografia'], carta['web-completa'], carta['trastienda']
-    pb, ps = planes['plan-basico'], planes['plan-siempre-visible']
-    extras = (extra(f['nombre'], f['precio'], 'Solo la sesión: 1 h y 10-12 fotos editadas. En Barcelona y alrededores.')
-              + extra(wc['nombre'], wc['precio'], wc['nota'], desde=True)
-              + extra(tr['nombre'], tr['precio'], tr['nota'])
-              + extra('Cuidado mensual', pb['precio'], f'{pb["nombre"]} ({num(pb["precio"])} €/mes) o {ps["nombre"]} ({num(ps["precio"])} €/mes). Sin permanencia.', mensual=True))
-    return ('\n          <div class="pv-planes">'
-            + pv_plan(en, en_items, 'No tengo web, o no me gusta la que tengo', ' pv-plan--dest')
-            + pv_plan(ce, ce_items, 'Ya tengo web, pero mi ficha está floja')
-            + '</div>'
-            + f'\n          <div class="pv-dist reveal" id="menu-{dist["slug"]}"><div class="pv-dist__txt"><p class="pv-dist__k">¿Fuera de Barcelona?</p>'
-            + '<h3 class="pv-dist__t">Lo hacemos a distancia</h3><p>Sin sesión de fotos: tú las haces con el móvil siguiendo nuestra guía y nosotras las editamos. El resto, igual.</p></div>'
-            + f'<ul class="pv-dist__precios"><li><span>Con web nueva</span><b>{num(con_web)} €<small> + IVA</small></b><small>{num(con_iva(con_web))} € en total</small></li>'
-            + f'<li><span>Ya tengo web</span><b>{num(dist["precio"])} €<small> + IVA</small></b><small>{num(con_iva(dist["precio"]))} € en total</small></li></ul></div>'
-            + '\n          <div class="pv-extras reveal"><h3 class="pv-extras__t">¿Solo necesitas una cosa?</h3>'
-            + f'<ul class="pv-extra">{extras}</ul>'
-            + '<p class="pv-extras__pie"><a class="text-link" href="contratar.html" data-track="ver-pedido">¿Ya lo tienes claro? Haz tu pedido →</a></p></div>'
-            + '\n          <div class="pv-letra"><p data-founder><strong>Precio fundador:</strong> a cambio, nos permites enseñar el antes y el después y compartes las estadísticas de tu ficha durante 60 días. Quedan <span data-founder-left>5</span> plazas.</p>'
-            + '<p>Precios para negocios, cerrados para el alcance descrito. Pago 50 % al empezar y 50 % a la entrega. Sin permanencia. '
-            + 'El botón de reservas o pedidos se enlaza a lo que ya usas; si tu negocio necesita una herramienta a medida, la presupuestamos aparte después de hablarlo.</p></div>')
 
 if __name__ == '__main__':
     s = open(ROOT + 'index.html').read()
     menus = sorted(D['menus'], key=lambda m: (m['num'] != 2, m['num']))  # en móvil, el Menú 2 primero
-    if '<!-- precios:portada -->' in s:
-        s = put(s, 'portada', portada())
-    else:
-        s = put(s, 'menus', tablon())
-        s = put(s, 'sobremesa', '')
-        s = put(s, 'carta', '')
+    s = put(s, 'menus', tablon())
+    s = put(s, 'sobremesa', '')
+    s = put(s, 'carta', '')
     s = re.sub(r'<script type="application/json" id="precios-data">.*?</script>',
                f'<script type="application/json" id="precios-data">{datos_js()}</script>', s, flags=re.S)
     s = jsonld(s)
