@@ -29,8 +29,14 @@ description: Guías cortas y prácticas para que tu negocio se vea bien en Googl
         {%- assign numero = site.posts.size | minus: forloop.index0 -%}
         {%- assign portada = "" -%}
         {%- if post.image and post.image != "" -%}{%- assign portada = post.image -%}
-        {%- elsif post.content contains "/assets/img/blog/ilus/" -%}{%- assign ilus = post.content | split: "/assets/img/blog/ilus/" | slice: 1 | first | split: ".svg" | first -%}{%- assign portada = "/assets/img/blog/ilus/" | append: ilus | append: ".svg" -%}{%- endif -%}
-        <li class="revista">
+        {%- elsif post.content contains "/assets/img/blog/ilus/" -%}{%- assign ilus = post.content | split: "/assets/img/blog/ilus/" | slice: 1 | first | split: ".svg" | first -%}{%- assign portada = "/assets/img/blog/ilus/" | append: ilus | append: ".svg" -%}
+        {%- comment -%} En la portada, la versión quieta del dibujo (sin animación), si existe {%- endcomment -%}
+        {%- assign quieta = "/assets/img/blog/ilus/quietas/" | append: ilus | append: ".svg" -%}
+        {%- assign hay = site.static_files | where: "path", quieta | size -%}{%- if hay > 0 -%}{%- assign portada = quieta -%}{%- endif -%}{%- endif -%}
+        {%- assign colores = "azul,rosa,naranja,azul,rosa,naranja" | split: "," -%}
+        {%- assign fondos = "puntos,jaguar,liso,jaguar,liso,puntos" | split: "," -%}
+        {%- assign v = forloop.index0 | modulo: 6 -%}
+        <li class="revista revista--{{ colores[v] }} revista--{{ fondos[v] }}">
           <a class="revista__enlace" href="{{ post.url }}">
             <span class="revista__libro">
               <span class="revista__interior" aria-hidden="true">

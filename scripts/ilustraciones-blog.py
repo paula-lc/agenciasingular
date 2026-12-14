@@ -27,6 +27,12 @@ STYLE=f"""<style>
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important;opacity:1!important}}}}
 </style>"""
 def svg(name,w,h,body,title):
+    _svg(name,w,h,body,title,STYLE,OUT)
+    # Copia quieta (sin animación) para las portadas del quiosco
+    quieta=STYLE.replace('</style>','*{animation:none!important;opacity:1!important}</style>')
+    _svg(name,w,h,body,title,quieta,os.path.join(OUT,'quietas'))
+def _svg(name,w,h,body,title,STYLE,OUT):
+    os.makedirs(OUT,exist_ok=True)
     s=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{title}"><title>{title}</title>{STYLE}<g class="t">{body}</g></svg>'
     open(os.path.join(OUT,name),'w').write(s)
 
