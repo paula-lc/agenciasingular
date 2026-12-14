@@ -247,7 +247,12 @@ let navTicking = false;
 function onScroll() {
   const y = window.scrollY;
   header?.classList.toggle("is-scrolled", y > 10);
-  stickyCta?.classList.toggle("is-visible", y > 600 && !contactVisible);
+  // El botón fijo y el de WhatsApp (en móvil) salen cuando ya ha pasado el botón principal del hero
+  const heroCtas = document.querySelector(".hero__ctas");
+  const umbral = heroCtas ? heroCtas.getBoundingClientRect().bottom + y - 40 : 600;
+  const pasado = y > Math.max(umbral, 200);
+  document.body.classList.toggle("pasado-hero", pasado);
+  stickyCta?.classList.toggle("is-visible", pasado && !contactVisible);
   if (!navTicking) {
     navTicking = true;
     requestAnimationFrame(() => { updateActiveNav(); navTicking = false; });
@@ -1440,3 +1445,14 @@ document.addEventListener("animationend", (e) => { if (e.animationName === "sx-r
     });
   });
 })();
+
+/* Menú en móvil: «Ver todo lo que incluye» despliega la lista larga */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-plegar]");
+  if (!b) return;
+  e.preventDefault();
+  const ul = b.previousElementSibling;
+  if (!b.dataset.txt) b.dataset.txt = b.textContent;
+  const open = ul.classList.toggle("is-open");
+  b.textContent = open ? t("Ver menos") : b.dataset.txt;
+});

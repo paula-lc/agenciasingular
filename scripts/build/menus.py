@@ -140,11 +140,11 @@ def jsonld(s):
     data = json.loads(m.group(2))
     org = next(x for x in data['@graph'] if 'Organization' in (x['@type'] if isinstance(x['@type'], list) else [x['@type']]))
     org.pop('hasOfferCatalog', None); org.pop('makesOffer', None)
-    org['knowsAbout'] = ['Google Business Profile', 'Google Maps', 'Diseño web', 'Fotografía comercial', 'Peluquerías', 'Centros de estética']
-    org['slogan'] = 'Que tu escaparate digital trabaje por ti'
-    org['description'] = ('Agencia boutique de Barcelona para peluquerías, uñas y centros de estética, y otros comercios de la zona. '
-                          'Cuida su ficha de Google, sus fotos y su web para que les encuentren y reserven. Precios cerrados y sin permanencia. '
-                          'Trabaja en persona en Barcelona y a distancia en toda España.')
+    org['knowsAbout'] = ['Diseño web', 'Fotografía comercial', 'Google Business Profile', 'Google Maps', 'SEO local', 'Pequeños negocios', 'Oficios', 'Pastelerías', 'Peluquerías y estética']
+    org['slogan'] = 'Web y fotos para pequeños negocios'
+    org['description'] = ('Agencia de Barcelona que hace la web y las fotos de pequeños y medianos negocios (oficios, pastelerías, belleza y comercio de barrio) '
+                          'y pone a punto su ficha de Google para que les encuentren y les elijan. Precios cerrados y sin permanencia. '
+                          'Fotos en Barcelona y área metropolitana; web y ficha a distancia en toda España.')
     keep = [x for x in data['@graph'] if x.get('@type') not in ('FAQPage', 'Service', 'OfferCatalog')]
     services = []
     for mm in D['menus']:
@@ -212,26 +212,55 @@ def cabecera(titulo, sub, ilus, ident=None):
     return (f'<header class="tablon__cab"{i}><figure class="tablon__ilus" aria-hidden="true">{ILUS[ilus]}</figure>'
             f'<div><h3 class="tablon__t">{esc(titulo)}</h3><p class="tablon__sub">{esc(sub)}</p></div></header>')
 
-NOTAS = '<div class="tablon__notas"><p class="tablon__notas-t">Letra pequeña de la casa</p><p class="menus-pie__fundador" data-founder><strong>Precio fundador.</strong> A cambio, nos dejas una reseña, nos permites enseñar el antes y el después y compartes las estadísticas de tu ficha durante 60 días.</p><p>Precios para negocios, cerrados para el alcance descrito. IVA (21 %) no incluido; te indicamos el total. Pago 50 % al empezar y 50 % a la entrega. Sin permanencia.</p><p>Los plazos cuentan desde que tenemos lo que necesitamos de ti y dependen de cuándo encaje la sesión de fotos en tu agenda. Cuanto antes nos respondas, antes lo tienes.</p></div>'
+NOTAS = '<div class="tablon__notas"><p class="tablon__notas-t">Letra pequeña de la casa</p><p class="menus-pie__fundador" data-founder><strong>Precio fundador.</strong> A cambio, nos permites enseñar el antes y el después y compartes las estadísticas de tu ficha durante 60 días.</p><p>Precios para negocios, cerrados para el alcance descrito. IVA (21 %) no incluido; te indicamos el total. Pago 50 % al empezar y 50 % a la entrega. Sin permanencia.</p><p>El botón de reservar o pedir se enlaza a lo que ya usas. Si tu negocio necesita una herramienta a medida, la presupuestamos aparte después de hablarlo.</p><p>Los plazos cuentan desde que tenemos lo que necesitamos de ti y dependen de cuándo encaje la sesión de fotos en tu agenda. Cuanto antes nos respondas, antes lo tienes.</p></div>'
 
 def tablon():
+    """Menú de la portada, simplificado: 2 menús + a distancia (izquierda); carta corta + sobremesa (derecha)"""
     por = {m['num']: m for m in D['menus']}
-    carta_f = ''.join(fila(p['slug'], p['nombre'], precio_fila(p['precio'], desde=p.get('desde')),
-                           f'<p class="fila__desc">{esc(p["nota"])}</p>' if p.get('nota') else '') for g in D['carta'] for p in g['platos'])
-    comanda = ('<div class="fila__comanda" data-comanda hidden><label for="comanda-redes">¿Qué te apetece? Apúntanos tu comanda <small>(opcional)</small></label>'
-               '<textarea id="comanda-redes" rows="2" placeholder="Ej.: dos platos a la semana en Instagram, historias los viernes y respuestas a comentarios. Sin picante."></textarea></div>')
-    planes = ''.join(fila(p['slug'], p['nombre'], precio_fila(p['precio'], mensual=True),
-                          f'<p class="fila__desc">{esc(p["nota"])}</p>' + (comanda if p['precio'] is None else '')) for p in D['planes'])
+    ce, en, dist = por[1], por[2], por[3]
+    def total(m):
+        t = f'<span class="fila__total" data-founder>{num(con_iva(m["precio"]))} € con IVA</span>'
+        if m.get('precioSinFundador'):
+            t += f'<span class="fila__total" data-web-price hidden>{num(con_iva(m["precioSinFundador"]))} € con IVA</span>'
+        return t
+    def menu_fila(m, kicker, incluye, cls=''):
+        pleg = len(incluye) > 4
+        desc = (f'<ul class="fila__incluye"{" data-plegable" if pleg else ""}>' + ''.join(f'<li>{esc(n)}</li>' for n in incluye) + '</ul>'
+                + (f'<button type="button" class="fila__mas" data-plegar>Ver todo lo que incluye ({len(incluye)})</button>' if pleg else ''))
+        tag = ''
+        meta = (f'<p class="fila__meta">{tag}<span class="fila__sello" data-founder>Precio fundador</span>{total(m)}'
+                f'<span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"/></svg>{esc(m["plazo"])}</span></p>')
+        tach = None if m.get('tachadoTexto') else m.get('tachado')
+        return fila(m['slug'], m['nombre'], precio_fila(m['precio'], tach, m.get('precioSinFundador')), desc, kicker, meta, cls, None, f'menu-{m["slug"]}')
+    ce_items = [n for n, _ in ce['platos']]
+    en_items = [en['platos'][1][0], 'Y todo lo de Cuidados esenciales: ficha, sesión de fotos, cartel QR e informe']
+    con_web = dist['precio'] + (dist.get('suplementoWeb') or 0)
     izq = (cabecera('Los menús de la casa', 'Todo incluido, a precio cerrado.', 'escaparate')
-           + '<ul class="tablon__lista">' + fila_menu(por[1], 'bcn') + fila_menu(por[3], 'dist') + fila_menu(por[2]) + '</ul>'
+           + '<ul class="tablon__lista">'
+           + menu_fila(en, 'No tengo web, o no me gusta la que tengo', en_items, ' fila--destacada')
+           + menu_fila(ce, 'Ya tengo web, pero mi ficha está floja', ce_items)
+           + '</ul>')
+    llevar = (cabecera('Para llevar', '¿Fuera de Barcelona? A distancia, sin sesión de fotos.', 'telefono', 'para-llevar')
+           + '<ul class="tablon__lista">'
+           + fila(dist['slug'], 'A distancia', precio_fila(dist['precio'], dist.get('tachado'), dist.get('precioSinFundador')),
+                  '<p class="fila__desc">Ficha a punto y tus fotos del móvil, editadas siguiendo nuestra guía. '
+                  f'<strong>Con web nueva: {num(con_web)} € + IVA ({num(con_iva(con_web))} € en total).</strong></p>',
+                  meta=f'<p class="fila__meta"><span class="fila__sello" data-founder>Precio fundador</span>{total(dist)}</p>', ident=f'menu-{dist["slug"]}')
+           + '</ul>')
+    carta = {p['slug']: p for g in D['carta'] for p in g['platos']}
+    carta_f = ''.join(fila(p['slug'], p['nombre'], precio_fila(p['precio'], desde=p.get('desde')), f'<p class="fila__desc">{esc(p["nota"])}</p>')
+                      for p in (carta['fotografia'], carta['web-completa'], carta['trastienda']))
+    planes = ''.join(fila(p['slug'], p['nombre'], precio_fila(p['precio'], mensual=True), f'<p class="fila__desc">{esc(p["nota"])}</p>')
+                     for p in D['planes'] if p['precio'])
+    izq += llevar
+    der = (cabecera('La carta de la casa', '¿Solo te apetece un plato?', 'cafe', 'carta') + f'<ul class="tablon__lista">{carta_f}</ul>'
            + cabecera('La sobremesa', 'Cada mes, sin permanencia.', 'plano', 'sobremesa') + f'<ul class="tablon__lista">{planes}</ul>')
-    der = cabecera('La carta de la casa', '¿Solo te apetece un plato?', 'cafe', 'carta') + f'<ul class="tablon__lista">{carta_f}</ul>'
-    der += NOTAS
-    pie = ('<div class="tablon__pie"><p><strong>¿Buscas otra cosa?</strong> Redes, rebranding o visibilidad en IA: pregúntanos y te respondemos en 48 h laborables.</p>'
-           '<a class="btn btn--outline-ink" href="#contacto" data-interes="otra" data-track="cta-preguntanos">Pregúntanos</a>'
-           '<a class="btn btn--crimson" href="contratar.html" data-track="tablon-pedir">Hacer mi pedido →</a></div>')
-    return ('\n          <div class="tablon">\n            <section class="tablon__col">' + izq + '</section>\n            <section class="tablon__col">'
-            + der + pie + '</section>\n          </div>')
+    notas = NOTAS.replace('<div class="tablon__notas"><p class="tablon__notas-t">Letra pequeña de la casa</p>', '<details class="tablon__notas"><summary>IVA, pagos, plazos y precio fundador</summary>').replace('</div>', '</details>')
+    pie = ('<div class="tablon__pie-ancho">' + notas + '<div class="tablon__cta"><p><strong>¿No sabes cuál pedir?</strong> Te lo decimos gratis en el diagnóstico.</p>'
+           '<a class="btn btn--yellow" href="#contacto" data-interes="diagnostico" data-track="tablon-diagnostico">Pedir mi diagnóstico gratis</a>'
+           '<a class="text-link" href="contratar.html" data-track="tablon-pedir">¿Ya lo tienes claro? Hacer mi pedido →</a></div></div>')
+    return ('\n          <div class="tablon tablon--portada">\n            <section class="tablon__col">' + izq + '</section>\n            <section class="tablon__col">'
+            + der + '</section>\n            ' + pie + '\n          </div>')
 
 if __name__ == '__main__':
     s = open(ROOT + 'index.html').read()

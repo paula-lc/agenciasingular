@@ -20,7 +20,7 @@
           "incluido"
         ],
         [
-          "Botón de reservar conectado a tu Booksy, Fresha o Treatwell",
+          "Botón de reservar o pedir enlazado a lo que ya usas (Booksy, Fresha, WhatsApp…)",
           "incluido"
         ],
         [
@@ -65,7 +65,7 @@
           450
         ],
         [
-          "Web de una página con tus fotos y tu botón de reservas",
+          "Web de una página con tus fotos y tu botón de reservar o pedir",
           690
         ]
       ]
@@ -140,7 +140,7 @@
           "slug": "fotografia",
           "nombre": "Fotografía Local",
           "precio": 250,
-          "nota": "Tu salón y tu trabajo, con luz de revista."
+          "nota": "Tu negocio y tu trabajo, con luz de revista. En Barcelona y alrededores."
         },
         {
           "slug": "web-una-pagina",
@@ -159,7 +159,7 @@
           "nombre": "Web completa",
           "precio": 1290,
           "desde": true,
-          "nota": "Para salones con muchos servicios o varias sedes."
+          "nota": "Para negocios con muchos servicios o varias sedes."
         }
       ]
     }
