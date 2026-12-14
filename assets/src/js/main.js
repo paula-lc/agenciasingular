@@ -247,7 +247,12 @@ let navTicking = false;
 function onScroll() {
   const y = window.scrollY;
   header?.classList.toggle("is-scrolled", y > 10);
-  stickyCta?.classList.toggle("is-visible", y > 600 && !contactVisible);
+  // El botón fijo y el de WhatsApp (en móvil) salen cuando ya ha pasado el botón principal del hero
+  const heroCtas = document.querySelector(".hero__ctas");
+  const umbral = heroCtas ? heroCtas.getBoundingClientRect().bottom + y - 40 : 600;
+  const pasado = y > Math.max(umbral, 200);
+  document.body.classList.toggle("pasado-hero", pasado);
+  stickyCta?.classList.toggle("is-visible", pasado && !contactVisible);
   if (!navTicking) {
     navTicking = true;
     requestAnimationFrame(() => { updateActiveNav(); navTicking = false; });

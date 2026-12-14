@@ -237,8 +237,8 @@ def tablon():
            + '<ul class="tablon__lista">'
            + menu_fila(en, 'No tengo web, o no me gusta la que tengo', en_items, ' fila--destacada')
            + menu_fila(ce, 'Ya tengo web, pero mi ficha está floja', ce_items)
-           + '</ul>'
-           + cabecera('Para llevar', '¿Fuera de Barcelona? A distancia, sin sesión de fotos.', 'telefono', 'para-llevar')
+           + '</ul>')
+    llevar = (cabecera('Para llevar', '¿Fuera de Barcelona? A distancia, sin sesión de fotos.', 'telefono', 'para-llevar')
            + '<ul class="tablon__lista">'
            + fila(dist['slug'], 'A distancia', precio_fila(dist['precio'], dist.get('tachado'), dist.get('precioSinFundador')),
                   '<p class="fila__desc">Ficha a punto y tus fotos del móvil, editadas siguiendo nuestra guía. '
@@ -250,14 +250,15 @@ def tablon():
                       for p in (carta['fotografia'], carta['web-completa'], carta['trastienda']))
     planes = ''.join(fila(p['slug'], p['nombre'], precio_fila(p['precio'], mensual=True), f'<p class="fila__desc">{esc(p["nota"])}</p>')
                      for p in D['planes'] if p['precio'])
+    izq += llevar
     der = (cabecera('La carta de la casa', '¿Solo te apetece un plato?', 'cafe', 'carta') + f'<ul class="tablon__lista">{carta_f}</ul>'
            + cabecera('La sobremesa', 'Cada mes, sin permanencia.', 'plano', 'sobremesa') + f'<ul class="tablon__lista">{planes}</ul>')
-    der += NOTAS
-    pie = ('<div class="tablon__pie"><p><strong>¿No sabes cuál pedir?</strong> Te lo decimos gratis en el diagnóstico.</p>'
+    notas = NOTAS.replace('<div class="tablon__notas"><p class="tablon__notas-t">Letra pequeña de la casa</p>', '<details class="tablon__notas"><summary>Letra pequeña de la casa</summary>').replace('</div>', '</details>')
+    pie = ('<div class="tablon__pie-ancho">' + notas + '<div class="tablon__cta"><p><strong>¿No sabes cuál pedir?</strong> Te lo decimos gratis en el diagnóstico.</p>'
            '<a class="btn btn--yellow" href="#contacto" data-interes="diagnostico" data-track="tablon-diagnostico">Pedir mi diagnóstico gratis</a>'
-           '<a class="text-link" href="contratar.html" data-track="tablon-pedir">¿Ya lo tienes claro? Hacer mi pedido →</a></div>')
-    return ('\n          <div class="tablon">\n            <section class="tablon__col">' + izq + '</section>\n            <section class="tablon__col">'
-            + der + pie + '</section>\n          </div>')
+           '<a class="text-link" href="contratar.html" data-track="tablon-pedir">¿Ya lo tienes claro? Hacer mi pedido →</a></div></div>')
+    return ('\n          <div class="tablon tablon--portada">\n            <section class="tablon__col">' + izq + '</section>\n            <section class="tablon__col">'
+            + der + '</section>\n            ' + pie + '\n          </div>')
 
 if __name__ == '__main__':
     s = open(ROOT + 'index.html').read()

@@ -2570,3 +2570,48 @@ input[type="checkbox"]:not(:has(+ .menu__caja)):not(.chip input):not([data-add-c
 .tablon__col .tablon__pie .btn--yellow { grid-column: 1 / -1; justify-content: center; }
 .tablon__col .tablon__pie .text-link { grid-column: 1 / -1; justify-self: center; font-size: 14px; }
 .fila__desc strong { font-weight: 800; }
+
+/* Móvil: nada flotante encima del botón del hero; WhatsApp por encima del botón fijo */
+@media (max-width: 700px) {
+  body:has(.hero__ctas):not(.pasado-hero) .wa-flotante { opacity: 0; pointer-events: none; }
+  .wa-flotante { transition: opacity .25s, translate .2s, box-shadow .2s; }
+  body.pasado-hero:has(.sticky-cta.is-visible) .wa-flotante { bottom: 92px; }
+}
+
+/* Problema: el texto va bajo el título, a la izquierda del «¡Gratis!» */
+.sx-pain-head__izq { display: grid; gap: 22px; align-content: start; }
+.sx-pain-head__izq .problema__lead { margin: 0; }
+
+/* Proceso en mostaza, para romper la cadena de secciones crema */
+.section--mostaza { background: var(--mostaza); color: var(--tinta); }
+.section--mostaza .section-title .script { color: var(--rojo); }
+.section--mostaza .garantia { background: var(--crema); }
+
+/* Menú de la portada: 2 columnas equilibradas + pie a lo ancho */
+@media (min-width: 980px) { .tablon--portada { grid-template-columns: 1fr 1fr; } }
+.tablon--portada .tablon__pie-ancho { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px 32px; align-items: center; border-top: 3px double var(--tinta); padding-top: 18px; }
+.tablon--portada .tablon__notas { margin: 0; }
+.tablon--portada details.tablon__notas > summary { cursor: pointer; list-style: none; font-family: var(--font-typewriter); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--rojo); }
+.tablon--portada details.tablon__notas > summary::-webkit-details-marker { display: none; }
+.tablon--portada details.tablon__notas > summary::after { content: " +"; font-weight: 700; }
+.tablon--portada details.tablon__notas[open] > summary::after { content: " −"; }
+.tablon--portada .tablon__cta { display: grid; gap: 10px; text-align: center; }
+.tablon--portada .tablon__cta p { margin: 0; font-size: 15px; }
+.tablon--portada .tablon__cta .btn { justify-content: center; }
+.tablon--portada .tablon__cta .text-link { justify-self: center; font-size: 14px; }
+@media (max-width: 979px) { .tablon--portada .tablon__pie-ancho { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .tablon--portada .fila { padding: 14px 0; }
+  .tablon--portada .fila__n { font-size: 20px; }
+  .tablon--portada .fila__kicker { font-size: 12px; }
+  .tablon--portada .fila__precio b { font-size: 30px; }
+  .tablon--portada .fila__precio small { font-size: 12px; }
+  .tablon--portada .fila .menu__puntos { display: none; }
+  .tablon--portada .fila__precio { margin-left: 40px; text-align: left; }
+  .tablon--portada .fila__desc, .tablon--portada .fila__incluye { font-size: 16px; line-height: 1.5; }
+  .tablon--portada .fila__incluye { display: grid; gap: 2px; }
+  .tablon--portada .fila__incluye li::before { content: "★ " !important; margin: 0 !important; color: var(--rojo); }
+  .tablon--portada .fila__meta { font-size: 13px; }
+  .tablon--portada .tablon__t { font-size: 26px; }
+  .tablon--portada .tablon__sub { font-size: 15px; }
+}
