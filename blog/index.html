@@ -40,7 +40,7 @@ description: Guías cortas y prácticas para que tu negocio se vea bien en Googl
                 <span class="revista__leer">Leer la guía →</span>
               </span>
               <span class="revista__portada">
-                <span class="revista__cabecera"><b>Singular</b><small>Nº {{ numero | prepend: "00" | slice: -2, 2 }} · {{ meses[m] | capitalize }} {{ post.date | date: "%Y" }}</small></span>
+                <span class="revista__cabecera"><b>Singular</b><small>Nº {{ numero | prepend: "00" | slice: -2, 2 }} · {{ meses[m] | slice: 0, 3 }} {{ post.date | date: "%Y" }}</small></span>
                 {% if portada != "" %}<img class="revista__img" src="{{ portada }}" alt="" loading="lazy" decoding="async">{% endif %}
                 <span class="revista__titular">{{ post.title }}</span>
                 <span class="sx-burst revista__sello" aria-hidden="true"><b>{{ post.etiqueta | default: "Guía" }}</b><span>gratis</span></span>
