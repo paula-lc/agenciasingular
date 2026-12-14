@@ -66,5 +66,17 @@ description: Guías cortas y prácticas para que tu negocio se vea bien en Googl
   </main>
 
 {% include pie.html %}
+  <script>
+  /* La hoja del sumario sale por la izquierda si a la derecha no cabe */
+  (function () {
+    function colocar() {
+      document.querySelectorAll('.revista').forEach(function (r) {
+        var caja = r.getBoundingClientRect();
+        r.classList.toggle('revista--izq', caja.right + caja.width * 0.9 > document.documentElement.clientWidth);
+      });
+    }
+    colocar(); window.addEventListener('resize', colocar);
+  })();
+  </script>
 </body>
 </html>
