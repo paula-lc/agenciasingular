@@ -1445,3 +1445,14 @@ document.addEventListener("animationend", (e) => { if (e.animationName === "sx-r
     });
   });
 })();
+
+/* Menú en móvil: «Ver todo lo que incluye» despliega la lista larga */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-plegar]");
+  if (!b) return;
+  e.preventDefault();
+  const ul = b.previousElementSibling;
+  if (!b.dataset.txt) b.dataset.txt = b.textContent;
+  const open = ul.classList.toggle("is-open");
+  b.textContent = open ? t("Ver menos") : b.dataset.txt;
+});

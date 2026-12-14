@@ -224,7 +224,9 @@ def tablon():
             t += f'<span class="fila__total" data-web-price hidden>{num(con_iva(m["precioSinFundador"]))} € con IVA</span>'
         return t
     def menu_fila(m, kicker, incluye, cls=''):
-        desc = '<ul class="fila__incluye">' + ''.join(f'<li>{esc(n)}</li>' for n in incluye) + '</ul>'
+        pleg = len(incluye) > 4
+        desc = (f'<ul class="fila__incluye"{" data-plegable" if pleg else ""}>' + ''.join(f'<li>{esc(n)}</li>' for n in incluye) + '</ul>'
+                + (f'<button type="button" class="fila__mas" data-plegar>Ver todo lo que incluye ({len(incluye)})</button>' if pleg else ''))
         tag = ''
         meta = (f'<p class="fila__meta">{tag}<span class="fila__sello" data-founder>Precio fundador</span>{total(m)}'
                 f'<span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"/></svg>{esc(m["plazo"])}</span></p>')
@@ -253,7 +255,7 @@ def tablon():
     izq += llevar
     der = (cabecera('La carta de la casa', '¿Solo te apetece un plato?', 'cafe', 'carta') + f'<ul class="tablon__lista">{carta_f}</ul>'
            + cabecera('La sobremesa', 'Cada mes, sin permanencia.', 'plano', 'sobremesa') + f'<ul class="tablon__lista">{planes}</ul>')
-    notas = NOTAS.replace('<div class="tablon__notas"><p class="tablon__notas-t">Letra pequeña de la casa</p>', '<details class="tablon__notas"><summary>Letra pequeña de la casa</summary>').replace('</div>', '</details>')
+    notas = NOTAS.replace('<div class="tablon__notas"><p class="tablon__notas-t">Letra pequeña de la casa</p>', '<details class="tablon__notas"><summary>IVA, pagos, plazos y precio fundador</summary>').replace('</div>', '</details>')
     pie = ('<div class="tablon__pie-ancho">' + notas + '<div class="tablon__cta"><p><strong>¿No sabes cuál pedir?</strong> Te lo decimos gratis en el diagnóstico.</p>'
            '<a class="btn btn--yellow" href="#contacto" data-interes="diagnostico" data-track="tablon-diagnostico">Pedir mi diagnóstico gratis</a>'
            '<a class="text-link" href="contratar.html" data-track="tablon-pedir">¿Ya lo tienes claro? Hacer mi pedido →</a></div></div>')
