@@ -63,14 +63,19 @@
       </section>
 
       <div class="container article">
-        <aside class="toc blog-aside" aria-label="{% if page.reel and page.reel != "" %}Reel de esta entrada{% else %}Más del blog{% endif %}">
-          {% if page.reel and page.reel != "" %}
-          <h2>El reel</h2>
-          {% include reel.html url=page.reel %}
-          {% else %}
-          <h2>Más del blog</h2>
-          <p><a href="/blog/">Ver todas las entradas</a></p>
-          {% endif %}
+        {%- comment -%} Índice automático: sale de los «Título 2» del texto. {%- endcomment -%}
+        {%- assign trozos = content | split: '<h2 id="' -%}
+        <aside class="toc" aria-label="Índice">
+          <h2>En esta guía</h2>
+          {% if trozos.size > 1 %}<ol>
+            {%- for t in trozos offset:1 -%}
+            {%- assign ancla = t | split: '"' | first -%}
+            {%- assign titulo = t | split: '</h2>' | first | split: '">' | last | strip_html | strip -%}
+            <li><a href="#{{ ancla }}">{{ titulo }}</a></li>
+            {%- endfor -%}
+            {% if page.reel and page.reel != "" %}<li><a href="#reel">El reel</a></li>{% endif %}
+          </ol>{% endif %}
+          <p class="blog-toc__mas"><a href="/blog/">← Todas las entradas</a></p>
         </aside>
 
         <article class="prose">
@@ -83,6 +88,12 @@
             <h2>Resumen en 30 segundos</h2>
             <ul>{% for r in page.resumen %}<li>{{ r | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}</ul>
           </div>
+          {% endif %}
+
+          {% if page.reel and page.reel != "" %}
+          <section class="blog-reel-bloque" id="reel" aria-label="Reel de esta guía">
+            {% include reel.html url=page.reel %}
+          </section>
           {% endif %}
 
           {{ content }}

@@ -2495,3 +2495,14 @@ input[type="checkbox"]:not(:has(+ .menu__caja)):not(.chip input):not([data-add-c
 .quiz__gate.is-enviado .quiz__gate-kicker, .quiz__gate.is-enviado .sx-burst { display: none; }
 .quiz__gate.is-enviado .quiz__gate-title { padding: 0; font-family: var(--font-novelty); font-weight: 400; font-size: clamp(34px, 4vw, 46px); color: var(--rojo); }
 .quiz__gate.is-enviado .quiz__gate-text { font-size: 16px; font-weight: 700; }
+
+/* Botón flotante «Escríbeme por WhatsApp» (lo crea main.js) */
+.wa-flotante { position: fixed; right: clamp(12px, 2.5vw, 28px); bottom: clamp(12px, 2.5vw, 28px); z-index: 60; display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 18px 10px 12px; background: var(--rojo-boton, var(--rojo)); color: var(--crema); border: 2px solid var(--tinta); box-shadow: 4px 4px 0 var(--tinta);
+  font-family: var(--font-sans); font-weight: 800; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none;
+  transition: translate .2s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s; }
+.wa-flotante svg { width: 30px; height: 30px; color: var(--tinta); background: var(--crema); border: 2px solid var(--tinta); padding: 2px; }
+.wa-flotante:hover, .wa-flotante:focus-visible { translate: -2px -2px; box-shadow: 6px 6px 0 var(--tinta); color: var(--crema); }
+.wa-flotante:focus-visible { outline: 3px solid var(--mostaza); outline-offset: 3px; }
+@media (max-width: 560px) { .wa-flotante span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .wa-flotante { padding: 8px; } .wa-flotante svg { width: 36px; height: 36px; } }
+@media (prefers-reduced-motion: reduce) { .wa-flotante { transition: none; } }

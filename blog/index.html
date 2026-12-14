@@ -13,34 +13,47 @@ description: Guías cortas y prácticas para que tu negocio se vea bien en Googl
 {% include cabecera.html %}
 
   <main id="main" class="guia blog-indice">
-    <div class="page-wrap">
-      <section class="section section--blue article-hero">
-        <div class="container">
-          <nav class="breadcrumbs" aria-label="Migas de pan">
-            <ol><li><a href="/">Inicio</a></li><li aria-current="page">Blog</li></ol>
-          </nav>
-          <p class="guia__kicker">Blog · Edición de barrio</p>
-          <h1>Trucos de niñera para tu negocio</h1>
-          <p>Guías cortas y prácticas para que te encuentren y te elijan: fotos, web, ficha de Google. Somos niñeras y somos fieras 🐆.</p>
-        </div>
-      </section>
+    <div class="container blog-kiosko">
+      <nav class="breadcrumbs" aria-label="Migas de pan">
+        <ol><li><a href="/">Inicio</a></li><li aria-current="page">Blog</li></ol>
+      </nav>
+      <header class="blog-kiosko__cab">
+        <p class="guia__kicker">El quiosco de la niñera</p>
+        <h1>Trucos de niñera para tu negocio</h1>
+        <p>Guías cortas y prácticas para que te encuentren y te elijan: fotos, web, ficha de Google. Somos niñeras y somos fieras 🐆.</p>
+      </header>
 
-      <div class="container blog-lista">
-        {% for post in site.posts %}
+      <ul class="blog-revistas" role="list">
+        {%- for post in site.posts -%}
         {%- assign m = post.date | date: "%-m" | minus: 1 -%}
-        <article class="blog-tarjeta">
-          {% if post.image and post.image != "" %}<a class="blog-tarjeta__img" href="{{ post.url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.image }}" alt="" loading="lazy" decoding="async"></a>{% endif %}
-          <div class="blog-tarjeta__txt">
-            <p class="blog-tarjeta__meta">{{ post.etiqueta | default: "Guía" }} · <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d" }} de {{ meses[m] }} de {{ post.date | date: "%Y" }}</time>{% if post.reel and post.reel != "" %} · con reel{% endif %}</p>
-            <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
-            <p>{{ post.description }}</p>
-            <a class="btn btn--yellow" href="{{ post.url }}">Leer la guía</a>
-          </div>
-        </article>
-        {% else %}
-        <p>Muy pronto, la primera guía.</p>
-        {% endfor %}
-      </div>
+        {%- assign numero = site.posts.size | minus: forloop.index0 -%}
+        {%- assign portada = "" -%}
+        {%- if post.image and post.image != "" -%}{%- assign portada = post.image -%}
+        {%- elsif post.content contains "/assets/img/blog/ilus/" -%}{%- assign ilus = post.content | split: "/assets/img/blog/ilus/" | slice: 1 | first | split: ".svg" | first -%}{%- assign portada = "/assets/img/blog/ilus/" | append: ilus | append: ".svg" -%}{%- endif -%}
+        <li class="revista">
+          <a class="revista__enlace" href="{{ post.url }}">
+            <span class="revista__libro">
+              <span class="revista__interior" aria-hidden="true">
+                <span class="revista__sumario">Dentro</span>
+                <span class="revista__resumen">{{ post.description }}</span>
+                {% if post.resumen and post.resumen.size > 0 %}<span class="revista__puntos">{% for r in post.resumen limit:2 %}<span>{{ r | markdownify | strip_html | strip }}</span>{% endfor %}</span>{% endif %}
+                <span class="revista__leer">Leer la guía →</span>
+              </span>
+              <span class="revista__portada">
+                <span class="revista__cabecera"><b>Singular</b><small>Nº {{ numero | prepend: "00" | slice: -2, 2 }} · {{ meses[m] | capitalize }} {{ post.date | date: "%Y" }}</small></span>
+                {% if portada != "" %}<img class="revista__img" src="{{ portada }}" alt="" loading="lazy" decoding="async">{% endif %}
+                <span class="revista__titular">{{ post.title }}</span>
+                <span class="sx-burst revista__sello" aria-hidden="true"><b>{{ post.etiqueta | default: "Guía" }}</b><span>gratis</span></span>
+                {% if post.reel and post.reel != "" %}<span class="revista__reel">▶ con reel</span>{% endif %}
+              </span>
+            </span>
+          </a>
+          <p class="revista__tactil">{{ post.description }}</p>
+        </li>
+        {%- else -%}
+        <li><p>Muy pronto, la primera guía.</p></li>
+        {%- endfor -%}
+      </ul>
     </div>
   </main>
 

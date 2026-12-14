@@ -697,6 +697,24 @@ document.querySelectorAll("[data-whatsapp]").forEach((item) => {
 });
 
 /* ------------------------------------------------------------------
+   Botón flotante «Escríbeme por WhatsApp» (todas las páginas).
+   Abre WhatsApp con un mensaje ya escrito. Cambia el texto con
+   data-wa-texto="..." en <body> si una página necesita otro.
+   ------------------------------------------------------------------ */
+if (SITE.whatsapp && !document.querySelector("[data-hola-wa]")) {
+  const texto = document.body.dataset.waTexto || t("¡Hola, Paula! Vengo de agenciasingular.es y me gustaría pedir información para mi negocio.");
+  const wa = document.createElement("a");
+  wa.className = "wa-flotante";
+  wa.href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(texto)}`;
+  wa.target = "_blank";
+  wa.rel = "noopener";
+  wa.dataset.track = "whatsapp-flotante";
+  wa.setAttribute("aria-label", t("Escríbeme por WhatsApp"));
+  wa.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 10 H41 V31 H22 L13 39 V31 H7 Z" fill="var(--mostaza)" transform="translate(2 2)"/><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10 H41 V31 H22 L13 39 V31 H7 Z"/><circle cx="16" cy="20.5" r="1.4"/><circle cx="24" cy="20.5" r="1.4"/><circle cx="32" cy="20.5" r="1.4"/></g></svg><span>' + t("Escríbeme por WhatsApp") + "</span>";
+  document.body.appendChild(wa);
+}
+
+/* ------------------------------------------------------------------
    Mi propuesta (cesta): packs y servicios elegidos, guardados en este navegador.
    Se pueden combinar productos de distintos pasos y servicios a la carta, pero no dos del mismo paso.
    ------------------------------------------------------------------ */

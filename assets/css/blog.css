@@ -1,19 +1,61 @@
 /* Blog: solo lo que no existe ya en styles.css (la guía pone el resto). Tokens de :root, nada de colores sueltos. */
-.blog-lista { display: grid; gap: 32px; padding-block: var(--section-y); max-width: 920px; }
-.blog-tarjeta { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--crema); border: var(--line); box-shadow: var(--shadow-stamp-lg); }
-.blog-tarjeta__img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: var(--line); }
-.blog-tarjeta__txt { padding: clamp(20px, 4vw, 36px); }
-.blog-tarjeta__txt h2 { font-family: var(--font-display); font-size: clamp(24px, 3.2vw, 34px); line-height: 1.1; margin: .2em 0 .4em; }
-.blog-tarjeta__txt h2 a { color: inherit; text-decoration: none; }
-.blog-tarjeta__txt h2 a:hover { text-decoration: underline; text-decoration-color: var(--rojo); }
-.blog-tarjeta__meta { font-family: var(--font-typewriter); text-transform: uppercase; letter-spacing: .06em; font-size: 14px; margin: 0; }
-@media (min-width: 760px) { .blog-tarjeta:has(.blog-tarjeta__img) { grid-template-columns: 2fr 3fr; } .blog-tarjeta__img img { height: 100%; aspect-ratio: auto; border-bottom: 0; border-right: var(--line); } }
+/* ===== Índice del blog: quiosco de revistas sobre fondo liso ===== */
+.blog-indice, .blog-indice .page-wrap { background: var(--crema); background-image: none; }
+.blog-kiosko { padding-block: clamp(28px, 5vw, 56px) var(--section-y); }
+.blog-kiosko__cab { max-width: 720px; margin: 18px 0 clamp(36px, 6vw, 64px); }
+.blog-kiosko__cab h1 { font-family: var(--font-novelty); font-size: clamp(38px, 6vw, 68px); line-height: 1; color: var(--tinta); margin: 14px 0 16px; }
+.blog-kiosko__cab p:last-child { font-size: 19px; }
 
+.blog-revistas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: clamp(36px, 5vw, 64px) clamp(28px, 4vw, 48px); }
+.revista { --giro: -2deg; perspective: 1400px; }
+.revista:nth-child(3n+2) { --giro: 1.5deg; }
+.revista:nth-child(3n) { --giro: -1deg; }
+.revista__enlace { display: block; color: var(--tinta); text-decoration: none; }
+.revista__libro { position: relative; display: block; aspect-ratio: 3 / 4; rotate: var(--giro); transition: rotate .4s cubic-bezier(.34, 1.56, .64, 1), translate .4s cubic-bezier(.34, 1.56, .64, 1); transform-style: preserve-3d; }
+.revista__portada, .revista__interior { position: absolute; inset: 0; display: flex; flex-direction: column; border: 2px solid var(--tinta); }
+/* La página de dentro: el sumario */
+.revista__interior { background: #f7f3e6; padding: 22px 18px 22px 26%; gap: 12px; box-shadow: 8px 8px 0 var(--tinta); }
+.revista__sumario { font-family: var(--font-gothic); font-size: 26px; text-transform: uppercase; letter-spacing: .04em; border-bottom: 3px double var(--tinta); padding-bottom: 6px; }
+.revista__resumen { font-family: var(--font-slab); font-size: 16px; line-height: 1.45; }
+.revista__puntos { display: grid; gap: 8px; font-size: 14px; line-height: 1.35; }
+.revista__puntos span { padding-left: 18px; position: relative; }
+.revista__puntos span::before { content: "★"; position: absolute; left: 0; color: var(--rojo); }
+.revista__leer { margin-top: auto; align-self: flex-start; font-family: var(--font-sans); font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: 15px; background: var(--mostaza); border: 2px solid var(--tinta); box-shadow: 3px 3px 0 var(--tinta); padding: 10px 14px; }
+/* La portada: se abre como una revista */
+.revista__portada { background: var(--crema); overflow: hidden; transform-origin: left center; transition: transform .7s cubic-bezier(.65, 0, .35, 1), box-shadow .7s; backface-visibility: hidden; box-shadow: 8px 8px 0 var(--tinta); z-index: 1; }
+.revista__cabecera { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; background: var(--rojo); color: var(--crema); padding: 8px 14px 6px; border-bottom: 2px solid var(--tinta); }
+.revista__cabecera b { font-family: var(--font-novelty); font-weight: 400; font-size: 34px; line-height: 1; }
+.revista__cabecera small { font-family: var(--font-typewriter); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.revista__img { display: block; width: 100%; flex: 1 1 auto; min-height: 0; object-fit: contain; padding: 14px 10px 4px; }
+.revista__titular { font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 24px); line-height: 1.08; padding: 8px 16px 18px; text-wrap: balance; }
+.revista__sello { position: absolute; top: 58px; right: 10px; rotate: 12deg; }
+.revista__reel { position: absolute; left: 12px; top: 60px; font-family: var(--font-typewriter); font-weight: 700; font-size: 12px; text-transform: uppercase; background: var(--mostaza); border: 2px solid var(--tinta); padding: 3px 7px; }
+.revista__tactil { display: none; }
+
+@media (hover: hover) {
+  .revista__enlace:hover .revista__libro, .revista__enlace:focus-visible .revista__libro { rotate: 0deg; translate: 0 -6px; }
+  .revista__enlace:hover .revista__portada, .revista__enlace:focus-visible .revista__portada { transform: rotateY(-78deg); box-shadow: 0 0 0 var(--tinta); }
+}
+.revista__enlace:focus-visible { outline: 3px solid var(--rojo); outline-offset: 10px; }
+/* Pantallas táctiles: sin hover, el resumen se ve siempre debajo de la portada */
+@media (hover: none) {
+  .revista__interior { display: none; }
+  .revista__tactil { display: block; margin: 18px 4px 0; font-size: 16px; line-height: 1.45; }
+  .revista__tactil::after { content: " Leer →"; font-weight: 700; color: var(--rojo); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .revista__libro, .revista__portada { transition: none; }
+  .revista__enlace:hover .revista__portada { transform: none; opacity: 0; }
+}
+
+/* ===== Entrada ===== */
+.blog-entrada .toc .blog-toc__mas { margin: 14px 0 0; font-size: 14px; }
+.blog-reel-bloque { max-width: 340px; margin: 0 auto 40px; }
 .blog-portada { margin: 0 0 32px; }
 .blog-portada img { display: block; width: 100%; height: auto; border: var(--line); box-shadow: var(--shadow-stamp-lg); }
 
 .blog-reel { margin: 0; }
-.blog-reel__marco { aspect-ratio: 9 / 16; max-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center;
+.blog-reel__marco { aspect-ratio: 9 / 16; max-height: 560px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center;
   background: var(--pizarra); color: var(--crema); border: var(--line); box-shadow: var(--shadow-stamp-lg); }
 .blog-reel__titular { font-family: var(--font-gothic); font-size: 38px; line-height: 1; text-transform: uppercase; margin: 0; color: var(--mostaza); }
 .blog-reel__nota { font-size: 14px; margin: 0; opacity: .85; }
@@ -23,4 +65,9 @@
 /* Ilustraciones explicativas (SVG en /assets/img/blog/ilus/): sin marco, con pie en máquina de escribir */
 .blog-entrada .prose p:has(> img[src*="/ilus/"]) { margin: 28px 0 32px; text-align: center; }
 .blog-entrada .prose img[src*="/ilus/"] { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto 10px; border: 0; }
+.blog-entrada .prose p:has(> img[src*="/ilus/"]) + p:has(> em:only-child) { margin-top: -22px; text-align: center; }
+.blog-entrada .prose p:has(> img[src*="/ilus/"]) + p > em:only-child,
 .blog-entrada .prose p:has(> img[src*="/ilus/"]) em { display: block; font-style: normal; font-family: var(--font-typewriter); font-size: 15px; line-height: 1.4; }
+.blog-kiosko .breadcrumbs, .blog-kiosko .breadcrumbs a { color: var(--tinta); }
+.blog-kiosko .breadcrumbs a { text-decoration-color: var(--rojo); }
+@media (hover: none) { .revista__interior { padding-left: 18px; } }
